@@ -163,7 +163,8 @@ export default function App() {
       </header>
 
       <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-[280px_1fr]">
-        <aside className="border-b border-border p-4 lg:border-r lg:border-b-0">
+        {/* Sous l'en-tête (3.5rem + 1px de bordure), avec son propre défilement. */}
+        <aside className="border-b border-border p-4 lg:sticky lg:top-[calc(3.5rem+1px)] lg:h-[calc(100svh-3.5rem-1px)] lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-b-0">
           <div className="relative mb-3">
             <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
