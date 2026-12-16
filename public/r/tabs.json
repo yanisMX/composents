@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Accessible Tabs, TabsList, TabsTrigger, and TabsContent built on Shadcn tokens.",
+  "files": [
+    {
+      "path": "registry/default/ui/tabs.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface TabsContextValue {\n  value: string\n  setValue: (next: string) => void\n  baseId: string\n}\n\nconst TabsContext = React.createContext<TabsContextValue | null>(null)\n\nfunction useTabsContext() {\n  const ctx = React.useContext(TabsContext)\n  if (!ctx) {\n    throw new Error(\"Tabs components must be used inside <Tabs>\")\n  }\n  return ctx\n}\n\nexport interface TabsProps extends React.ComponentProps<\"div\"> {\n  value?: string\n  defaultValue: string\n  onValueChange?: (value: string) => void\n}\n\nfunction Tabs({\n  value: controlledValue,\n  defaultValue,\n  onValueChange,\n  className,\n  children,\n  ...props\n}: TabsProps) {\n  const [uncontrolled, setUncontrolled] = React.useState(defaultValue)\n  const baseId = React.useId()\n  const isControlled = controlledValue !== undefined\n  const value = isControlled ? controlledValue : uncontrolled\n\n  const setValue = React.useCallback(\n    (next: string) => {\n      if (!isControlled) setUncontrolled(next)\n      onValueChange?.(next)\n    },\n    [isControlled, onValueChange]\n  )\n\n  return (\n    <TabsContext.Provider value={{ value, setValue, baseId }}>\n      <div\n        data-slot=\"tabs\"\n        className={cn(\"flex flex-col gap-3\", className)}\n        {...props}\n      >\n        {children}\n      </div>\n    </TabsContext.Provider>\n  )\n}\n\nfunction TabsList({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      role=\"tablist\"\n      data-slot=\"tabs-list\"\n      className={cn(\n        \"inline-flex h-9 w-fit items-center justify-center rounded-lg border border-border bg-muted/60 p-1 text-muted-foreground\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport interface TabsTriggerProps\n  extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  value: string\n}\n\nfunction TabsTrigger({\n  value,\n  className,\n  onClick,\n  ...props\n}: TabsTriggerProps) {\n  const ctx = useTabsContext()\n  const active = ctx.value === value\n\n  return (\n    <button\n      type=\"button\"\n      role=\"tab\"\n      id={`${ctx.baseId}-tab-${value}`}\n      aria-selected={active}\n      aria-controls={`${ctx.baseId}-panel-${value}`}\n      data-slot=\"tabs-trigger\"\n      data-state={active ? \"active\" : \"inactive\"}\n      onClick={(e) => {\n        onClick?.(e)\n        if (!e.defaultPrevented) ctx.setValue(value)\n      }}\n      className={cn(\n        \"inline-flex h-7 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-medium whitespace-nowrap transition-all outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50\",\n        active\n          ? \"bg-background text-foreground shadow-xs\"\n          : \"text-muted-foreground hover:text-foreground\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport interface TabsContentProps extends React.ComponentProps<\"div\"> {\n  value: string\n}\n\nfunction TabsContent({ value, className, ...props }: TabsContentProps) {\n  const ctx = useTabsContext()\n  if (ctx.value !== value) return null\n\n  return (\n    <div\n      role=\"tabpanel\"\n      id={`${ctx.baseId}-panel-${value}`}\n      aria-labelledby={`${ctx.baseId}-tab-${value}`}\n      data-slot=\"tabs-content\"\n      className={cn(\"outline-none\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Tabs, TabsList, TabsTrigger, TabsContent }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "shadcn",
+    "base",
+    "navigation"
+  ]
+}

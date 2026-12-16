@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "type": "registry:component",
+  "title": "Marquee",
+  "description": "Magic UI-style infinite horizontal or vertical marquee with pause-on-hover and edge fade mask.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/motion/marquee.tsx",
+      "content": "import * as React from \"react\"\nimport { useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface MarqueeProps extends React.ComponentProps<\"div\"> {\n  reverse?: boolean\n  pauseOnHover?: boolean\n  vertical?: boolean\n  repeat?: number\n  duration?: number\n  fadeEdges?: boolean\n}\n\nexport function Marquee({\n  className,\n  reverse = false,\n  pauseOnHover = true,\n  vertical = false,\n  repeat = 4,\n  duration = 28,\n  fadeEdges = true,\n  children,\n  style,\n  ...props\n}: MarqueeProps) {\n  const prefersReducedMotion = useReducedMotion()\n\n  return (\n    <div\n      data-slot=\"marquee\"\n      style={\n        {\n          \"--marquee-duration\": `${duration}s`,\n          \"--marquee-gap\": \"1rem\",\n          ...style,\n        } as React.CSSProperties\n      }\n      className={cn(\n        \"group relative flex overflow-hidden p-2 [gap:var(--marquee-gap)]\",\n        vertical ? \"flex-col\" : \"flex-row\",\n        fadeEdges &&\n          (vertical\n            ? \"[mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]\"\n            : \"[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]\"),\n        className\n      )}\n      {...props}\n    >\n      {Array.from({ length: repeat }).map((_, index) => (\n        <div\n          key={index}\n          aria-hidden={index > 0}\n          className={cn(\n            \"flex shrink-0 justify-around [gap:var(--marquee-gap)]\",\n            vertical ? \"flex-col\" : \"flex-row\",\n            !prefersReducedMotion &&\n              (vertical\n                ? \"animate-[marquee-vertical_var(--marquee-duration)_linear_infinite]\"\n                : \"animate-[marquee-horizontal_var(--marquee-duration)_linear_infinite]\"),\n            reverse && \"[animation-direction:reverse]\",\n            pauseOnHover && \"group-hover:[animation-play-state:paused]\"\n          )}\n        >\n          {children}\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/motion/marquee.tsx"
+    }
+  ],
+  "css": {
+    "@keyframes marquee-horizontal": {
+      "from": {
+        "transform": "translateX(0)"
+      },
+      "to": {
+        "transform": "translateX(calc(-100% - var(--marquee-gap)))"
+      }
+    },
+    "@keyframes marquee-vertical": {
+      "from": {
+        "transform": "translateY(0)"
+      },
+      "to": {
+        "transform": "translateY(calc(-100% - var(--marquee-gap)))"
+      }
+    }
+  },
+  "categories": [
+    "motion",
+    "magicui",
+    "social-proof"
+  ]
+}

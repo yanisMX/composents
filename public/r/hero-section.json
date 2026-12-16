@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-section",
+  "type": "registry:block",
+  "title": "Hero Section",
+  "description": "OpensourceUI-inspired SaaS hero block with announcement badge, glow backdrop, dual CTAs, and visual slot.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json",
+    "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/blocks/hero-section.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowRight, Sparkles } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\n\nexport interface HeroSectionProps {\n  badge?: string\n  title: React.ReactNode\n  description: string\n  primaryCta?: { label: string; href?: string; onClick?: () => void }\n  secondaryCta?: { label: string; href?: string; onClick?: () => void }\n  footnote?: string\n  visual?: React.ReactNode\n  className?: string\n}\n\nexport function HeroSection({\n  badge = \"Nouveau • Registry v1.0\",\n  title,\n  description,\n  primaryCta = { label: \"Commencer gratuitement\" },\n  secondaryCta = { label: \"Voir la démo\" },\n  footnote,\n  visual,\n  className,\n}: HeroSectionProps) {\n  return (\n    <section\n      data-slot=\"hero-section\"\n      className={cn(\n        \"relative w-full overflow-hidden rounded-3xl border border-border bg-card px-6 py-14 text-center sm:px-12 sm:py-20\",\n        className\n      )}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-brand/20 blur-3xl\"\n      />\n      <div className=\"relative z-10 mx-auto flex max-w-3xl flex-col items-center\">\n        {badge && (\n          <Badge variant=\"brand\" className=\"mb-5 px-3 py-1\">\n            <Sparkles className=\"size-3\" />\n            {badge}\n          </Badge>\n        )}\n        <h1 className=\"text-3xl font-bold tracking-tight text-foreground sm:text-5xl\">\n          {title}\n        </h1>\n        <p className=\"mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base\">\n          {description}\n        </p>\n\n        <div className=\"mt-8 flex flex-wrap items-center justify-center gap-3\">\n          {primaryCta &&\n            (primaryCta.href ? (\n              <Button variant=\"glow\" size=\"lg\" asChild>\n                <a href={primaryCta.href}>\n                  {primaryCta.label}\n                  <ArrowRight className=\"size-4\" />\n                </a>\n              </Button>\n            ) : (\n              <Button variant=\"glow\" size=\"lg\" onClick={primaryCta.onClick}>\n                {primaryCta.label}\n                <ArrowRight className=\"size-4\" />\n              </Button>\n            ))}\n\n          {secondaryCta &&\n            (secondaryCta.href ? (\n              <Button variant=\"outline\" size=\"lg\" asChild>\n                <a href={secondaryCta.href}>{secondaryCta.label}</a>\n              </Button>\n            ) : (\n              <Button\n                variant=\"outline\"\n                size=\"lg\"\n                onClick={secondaryCta.onClick}\n              >\n                {secondaryCta.label}\n              </Button>\n            ))}\n        </div>\n\n        {footnote && (\n          <p className=\"mt-5 text-xs text-muted-foreground\">{footnote}</p>\n        )}\n\n        {visual && <div className=\"mt-10 w-full\">{visual}</div>}\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-section.tsx"
+    }
+  ],
+  "categories": [
+    "opensourceui",
+    "marketing",
+    "hero"
+  ]
+}

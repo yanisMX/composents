@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats-banner",
+  "type": "registry:block",
+  "title": "Stats Banner",
+  "description": "Responsive KPI metrics grid with trend deltas and Lucide icon badges.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/default/blocks/stats-banner.tsx",
+      "content": "import * as React from \"react\"\nimport { TrendingDown, TrendingUp } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface StatItem {\n  label: string\n  value: string\n  delta?: string\n  trend?: \"up\" | \"down\"\n  icon?: React.ReactNode\n}\n\nexport interface StatsBannerProps {\n  items: StatItem[]\n  className?: string\n}\n\nexport function StatsBanner({ items, className }: StatsBannerProps) {\n  return (\n    <div\n      data-slot=\"stats-banner\"\n      className={cn(\n        \"grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4\",\n        className\n      )}\n    >\n      {items.map((stat) => (\n        <div\n          key={stat.label}\n          className=\"flex flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-colors hover:border-brand/40\"\n        >\n          <div className=\"flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground\">\n            <span>{stat.label}</span>\n            {stat.icon && (\n              <span className=\"inline-flex size-7 items-center justify-center rounded-lg bg-secondary text-foreground [&_svg]:size-3.5\">\n                {stat.icon}\n              </span>\n            )}\n          </div>\n          <div className=\"mt-3 flex items-baseline justify-between gap-2\">\n            <span className=\"text-2xl font-bold tracking-tight text-foreground sm:text-3xl\">\n              {stat.value}\n            </span>\n            {stat.delta && (\n              <span\n                className={cn(\n                  \"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium\",\n                  stat.trend === \"down\"\n                    ? \"bg-destructive/15 text-destructive\"\n                    : \"bg-brand/15 text-brand\"\n                )}\n              >\n                {stat.trend === \"down\" ? (\n                  <TrendingDown className=\"size-3\" />\n                ) : (\n                  <TrendingUp className=\"size-3\" />\n                )}\n                {stat.delta}\n              </span>\n            )}\n          </div>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/stats-banner.tsx"
+    }
+  ],
+  "categories": [
+    "opensourceui",
+    "marketing",
+    "analytics"
+  ]
+}

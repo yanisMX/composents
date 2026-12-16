@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card-3d",
+  "type": "registry:component",
+  "title": "3D Tilt Card (CSS Perspective)",
+  "description": "Aceternity-style zero-WebGL interactive 3D perspective card with floating Z-depth layers.",
+  "files": [
+    {
+      "path": "registry/default/three/tilt-card-3d.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface Card3DContextValue {\n  isHovered: boolean\n}\n\nconst Card3DContext = React.createContext<Card3DContextValue>({\n  isHovered: false,\n})\n\nexport interface Card3DContainerProps {\n  children: React.ReactNode\n  className?: string\n  containerClassName?: string\n  maxTilt?: number\n}\n\nexport function Card3DContainer({\n  children,\n  className,\n  containerClassName,\n  maxTilt = 14,\n}: Card3DContainerProps) {\n  const containerRef = React.useRef<HTMLDivElement>(null)\n  const [isHovered, setIsHovered] = React.useState(false)\n  const [rotation, setRotation] = React.useState({ x: 0, y: 0 })\n\n  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {\n    if (!containerRef.current) return\n    const rect = containerRef.current.getBoundingClientRect()\n    const px = (e.clientX - rect.left) / rect.width - 0.5\n    const py = (e.clientY - rect.top) / rect.height - 0.5\n    setRotation({\n      x: -py * maxTilt * 2,\n      y: px * maxTilt * 2,\n    })\n  }\n\n  function handleMouseLeave() {\n    setIsHovered(false)\n    setRotation({ x: 0, y: 0 })\n  }\n\n  return (\n    <Card3DContext.Provider value={{ isHovered }}>\n      <div\n        className={cn(\"flex items-center justify-center\", containerClassName)}\n        style={{ perspective: \"1000px\" }}\n      >\n        <div\n          ref={containerRef}\n          onMouseEnter={() => setIsHovered(true)}\n          onMouseMove={handleMouseMove}\n          onMouseLeave={handleMouseLeave}\n          style={{\n            transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,\n            transformStyle: \"preserve-3d\",\n          }}\n          className={cn(\n            \"relative transition-transform duration-200 ease-out will-change-transform\",\n            className\n          )}\n        >\n          {children}\n        </div>\n      </div>\n    </Card3DContext.Provider>\n  )\n}\n\nexport function Card3DBody({\n  children,\n  className,\n}: {\n  children: React.ReactNode\n  className?: string\n}) {\n  return (\n    <div\n      style={{ transformStyle: \"preserve-3d\" }}\n      className={cn(\n        \"rounded-2xl border border-border bg-card p-6 shadow-xl\",\n        className\n      )}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport interface Card3DItemProps extends React.ComponentProps<\"div\"> {\n  translateZ?: number\n  translateY?: number\n}\n\nexport function Card3DItem({\n  children,\n  className,\n  translateZ = 32,\n  translateY = 0,\n  style,\n  ...props\n}: Card3DItemProps) {\n  const { isHovered } = React.useContext(Card3DContext)\n\n  return (\n    <div\n      style={{\n        ...style,\n        transform: isHovered\n          ? `translate3d(0, ${translateY}px, ${translateZ}px)`\n          : \"translate3d(0, 0, 0)\",\n        transformStyle: \"preserve-3d\",\n      }}\n      className={cn(\n        \"transition-transform duration-200 ease-out will-change-transform\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/three/tilt-card-3d.tsx"
+    }
+  ],
+  "categories": [
+    "3d",
+    "aceternity",
+    "card",
+    "lightweight"
+  ]
+}

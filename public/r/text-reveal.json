@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal",
+  "type": "registry:component",
+  "title": "Text Reveal (BlurFade & Gradient)",
+  "description": "BlurFade entrance animation and AnimatedGradientText with prefers-reduced-motion support.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/motion/text-reveal.tsx",
+      "content": "import * as React from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface BlurFadeProps {\n  children: React.ReactNode\n  className?: string\n  delay?: number\n  duration?: number\n  yOffset?: number\n  blur?: string\n}\n\nexport function BlurFade({\n  children,\n  className,\n  delay = 0,\n  duration = 0.45,\n  yOffset = 10,\n  blur = \"8px\",\n}: BlurFadeProps) {\n  const prefersReducedMotion = useReducedMotion()\n\n  if (prefersReducedMotion) {\n    return <div className={className}>{children}</div>\n  }\n\n  return (\n    <motion.div\n      initial={{ opacity: 0, y: yOffset, filter: `blur(${blur})` }}\n      animate={{ opacity: 1, y: 0, filter: \"blur(0px)\" }}\n      transition={{\n        delay,\n        duration,\n        ease: [0.22, 1, 0.36, 1],\n      }}\n      className={className}\n    >\n      {children}\n    </motion.div>\n  )\n}\n\nexport interface AnimatedGradientTextProps\n  extends React.ComponentProps<\"span\"> {\n  children: React.ReactNode\n}\n\nexport function AnimatedGradientText({\n  children,\n  className,\n  ...props\n}: AnimatedGradientTextProps) {\n  return (\n    <span\n      className={cn(\n        \"inline-block bg-gradient-to-r from-brand via-brand-secondary to-brand bg-[length:200%_auto] bg-clip-text text-transparent animate-[gradient-x_5s_ease_infinite]\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/motion/text-reveal.tsx"
+    }
+  ],
+  "css": {
+    "@keyframes gradient-x": {
+      "0%, 100%": {
+        "background-position": "0% 50%"
+      },
+      "50%": {
+        "background-position": "100% 50%"
+      }
+    }
+  },
+  "categories": [
+    "motion",
+    "magicui",
+    "typography"
+  ]
+}

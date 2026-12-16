@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-card",
+  "type": "registry:component",
+  "title": "Spotlight Card",
+  "description": "Aceternity/Magic UI-style cursor-following radial spotlight card powered by Motion.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/motion/spotlight-card.tsx",
+      "content": "import * as React from \"react\"\nimport { motion, useMotionTemplate, useMotionValue } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface SpotlightCardProps extends React.ComponentProps<\"div\"> {\n  spotlightColor?: string\n  spotlightSize?: number\n}\n\nexport function SpotlightCard({\n  children,\n  className,\n  spotlightColor = \"color-mix(in oklch, var(--brand) 24%, transparent)\",\n  spotlightSize = 320,\n  onMouseMove,\n  ...props\n}: SpotlightCardProps) {\n  const mouseX = useMotionValue(-spotlightSize)\n  const mouseY = useMotionValue(-spotlightSize)\n\n  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {\n    const rect = e.currentTarget.getBoundingClientRect()\n    mouseX.set(e.clientX - rect.left)\n    mouseY.set(e.clientY - rect.top)\n    onMouseMove?.(e)\n  }\n\n  function handleMouseLeave() {\n    mouseX.set(-spotlightSize)\n    mouseY.set(-spotlightSize)\n  }\n\n  const background = useMotionTemplate`radial-gradient(${spotlightSize}px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`\n\n  return (\n    <div\n      data-slot=\"spotlight-card\"\n      onMouseMove={handleMouseMove}\n      onMouseLeave={handleMouseLeave}\n      className={cn(\n        \"group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors duration-300 hover:border-brand/40\",\n        className\n      )}\n      {...props}\n    >\n      <motion.div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100\"\n        style={{ background }}\n      />\n      <div className=\"relative z-10\">{children}</div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/motion/spotlight-card.tsx"
+    }
+  ],
+  "categories": [
+    "motion",
+    "magicui",
+    "aceternity",
+    "card"
+  ]
+}

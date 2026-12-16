@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-beam",
+  "type": "registry:component",
+  "title": "Border Beam",
+  "description": "Magic UI-style animated light beam traveling around a rounded card border.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/motion/border-beam.tsx",
+      "content": "import { motion, useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface BorderBeamProps {\n  className?: string\n  duration?: number\n  borderWidth?: number\n  colorFrom?: string\n  colorTo?: string\n}\n\nexport function BorderBeam({\n  className,\n  duration = 5,\n  borderWidth = 1.5,\n  colorFrom = \"var(--brand)\",\n  colorTo = \"var(--brand-secondary)\",\n}: BorderBeamProps) {\n  const prefersReducedMotion = useReducedMotion()\n\n  return (\n    <div\n      aria-hidden=\"true\"\n      data-slot=\"border-beam\"\n      style={{ padding: borderWidth }}\n      className={cn(\n        \"pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [mask-composite:exclude]\",\n        className\n      )}\n    >\n      <motion.div\n        animate={prefersReducedMotion ? undefined : { rotate: 360 }}\n        transition={{\n          duration,\n          ease: \"linear\",\n          repeat: Infinity,\n        }}\n        style={{\n          backgroundImage: `conic-gradient(from 0deg, transparent 0%, transparent 72%, ${colorFrom} 86%, ${colorTo} 95%, transparent 100%)`,\n        }}\n        className=\"absolute inset-[-120%]\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/motion/border-beam.tsx"
+    }
+  ],
+  "categories": [
+    "motion",
+    "magicui",
+    "decoration"
+  ]
+}

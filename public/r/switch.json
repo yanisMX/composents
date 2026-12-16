@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Accessible ARIA switch toggle with controlled/uncontrolled state and brand token styling.",
+  "files": [
+    {
+      "path": "registry/default/ui/switch.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface SwitchProps\n  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\"> {\n  checked?: boolean\n  defaultChecked?: boolean\n  onCheckedChange?: (checked: boolean) => void\n}\n\nfunction Switch({\n  className,\n  checked: controlledChecked,\n  defaultChecked = false,\n  onCheckedChange,\n  disabled,\n  onClick,\n  ...props\n}: SwitchProps) {\n  const [uncontrolled, setUncontrolled] = React.useState(defaultChecked)\n  const isControlled = controlledChecked !== undefined\n  const checked = isControlled ? controlledChecked : uncontrolled\n\n  function handleClick(e: React.MouseEvent<HTMLButtonElement>) {\n    onClick?.(e)\n    if (e.defaultPrevented || disabled) return\n    const next = !checked\n    if (!isControlled) setUncontrolled(next)\n    onCheckedChange?.(next)\n  }\n\n  return (\n    <button\n      type=\"button\"\n      role=\"switch\"\n      aria-checked={checked}\n      data-slot=\"switch\"\n      data-state={checked ? \"checked\" : \"unchecked\"}\n      disabled={disabled}\n      onClick={handleClick}\n      className={cn(\n        \"peer inline-flex h-5.5 w-10 shrink-0 items-center rounded-full border border-transparent p-0.5 shadow-xs transition-colors outline-none cursor-pointer focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50\",\n        checked ? \"bg-brand\" : \"bg-input\",\n        className\n      )}\n      {...props}\n    >\n      <span\n        data-slot=\"switch-thumb\"\n        className={cn(\n          \"pointer-events-none block size-4 rounded-full bg-background shadow-sm transition-transform duration-200\",\n          checked ? \"translate-x-4.5\" : \"translate-x-0\"\n        )}\n      />\n    </button>\n  )\n}\n\nexport { Switch }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "shadcn",
+    "base",
+    "form"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam",
+  "type": "registry:component",
+  "title": "Animated Beam",
+  "description": "Magic UI-style animated SVG energy beam dynamically connecting two DOM refs.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/motion/animated-beam.tsx",
+      "content": "import * as React from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface AnimatedBeamProps {\n  className?: string\n  containerRef: React.RefObject<HTMLElement | null>\n  fromRef: React.RefObject<HTMLElement | null>\n  toRef: React.RefObject<HTMLElement | null>\n  curvature?: number\n  reverse?: boolean\n  duration?: number\n  delay?: number\n  pathColor?: string\n  pathWidth?: number\n  gradientStartColor?: string\n  gradientStopColor?: string\n}\n\nexport function AnimatedBeam({\n  className,\n  containerRef,\n  fromRef,\n  toRef,\n  curvature = 0,\n  reverse = false,\n  duration = 3.2,\n  delay = 0,\n  pathColor = \"currentColor\",\n  pathWidth = 2,\n  gradientStartColor = \"#6366f1\",\n  gradientStopColor = \"#06b6d4\",\n}: AnimatedBeamProps) {\n  const id = React.useId()\n  const prefersReducedMotion = useReducedMotion()\n  const [pathD, setPathD] = React.useState(\"\")\n  const [svgDimensions, setSvgDimensions] = React.useState({\n    width: 0,\n    height: 0,\n  })\n\n  React.useEffect(() => {\n    const updatePath = () => {\n      if (!containerRef.current || !fromRef.current || !toRef.current) return\n\n      const containerRect = containerRef.current.getBoundingClientRect()\n      const rectA = fromRef.current.getBoundingClientRect()\n      const rectB = toRef.current.getBoundingClientRect()\n\n      const width = containerRect.width\n      const height = containerRect.height\n      setSvgDimensions({ width, height })\n\n      const startX = rectA.left - containerRect.left + rectA.width / 2\n      const startY = rectA.top - containerRect.top + rectA.height / 2\n      const endX = rectB.left - containerRect.left + rectB.width / 2\n      const endY = rectB.top - containerRect.top + rectB.height / 2\n\n      const controlX = (startX + endX) / 2\n      const controlY = (startY + endY) / 2 - curvature\n\n      setPathD(\n        `M ${startX},${startY} Q ${controlX},${controlY} ${endX},${endY}`\n      )\n    }\n\n    const observer = new ResizeObserver(updatePath)\n    if (containerRef.current) {\n      observer.observe(containerRef.current)\n    }\n    updatePath()\n\n    return () => observer.disconnect()\n  }, [containerRef, fromRef, toRef, curvature])\n\n  const gradientAnimate = reverse\n    ? {\n        x1: [\"90%\", \"-10%\"],\n        x2: [\"100%\", \"0%\"],\n      }\n    : {\n        x1: [\"10%\", \"110%\"],\n        x2: [\"0%\", \"100%\"],\n      }\n\n  return (\n    <svg\n      fill=\"none\"\n      width={svgDimensions.width}\n      height={svgDimensions.height}\n      viewBox={`0 0 ${svgDimensions.width} ${svgDimensions.height}`}\n      className={cn(\n        \"pointer-events-none absolute inset-0 text-border\",\n        className\n      )}\n    >\n      <path\n        d={pathD}\n        stroke={pathColor}\n        strokeWidth={pathWidth}\n        strokeOpacity={0.35}\n        strokeLinecap=\"round\"\n      />\n      <path\n        d={pathD}\n        stroke={`url(#${id})`}\n        strokeWidth={pathWidth}\n        strokeOpacity={1}\n        strokeLinecap=\"round\"\n      />\n      <defs>\n        <motion.linearGradient\n          id={id}\n          gradientUnits=\"userSpaceOnUse\"\n          initial={{ x1: \"0%\", x2: \"0%\", y1: \"0%\", y2: \"0%\" }}\n          animate={prefersReducedMotion ? undefined : gradientAnimate}\n          transition={{\n            delay,\n            duration,\n            ease: [0.16, 1, 0.3, 1],\n            repeat: Infinity,\n            repeatDelay: 0.4,\n          }}\n        >\n          <stop stopColor={gradientStartColor} stopOpacity=\"0\" />\n          <stop stopColor={gradientStartColor} />\n          <stop offset=\"50%\" stopColor={gradientStopColor} />\n          <stop offset=\"100%\" stopColor={gradientStopColor} stopOpacity=\"0\" />\n        </motion.linearGradient>\n      </defs>\n    </svg>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/motion/animated-beam.tsx"
+    }
+  ],
+  "categories": [
+    "motion",
+    "magicui",
+    "diagram"
+  ]
+}

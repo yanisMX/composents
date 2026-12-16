@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar",
+  "type": "registry:block",
+  "title": "Floating Navbar",
+  "description": "Responsive glassmorphism Navbar with brand slot, desktop links, action buttons, and mobile drawer.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/blocks/navbar.tsx",
+      "content": "import * as React from \"react\"\nimport { Menu, X } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\nexport interface NavbarLink {\n  label: string\n  href: string\n}\n\nexport interface NavbarProps {\n  brand: React.ReactNode\n  links: NavbarLink[]\n  ctaLabel?: string\n  ctaHref?: string\n  onCtaClick?: () => void\n  secondaryLabel?: string\n  onSecondaryClick?: () => void\n  className?: string\n}\n\nexport function Navbar({\n  brand,\n  links,\n  ctaLabel = \"Démarrer\",\n  ctaHref,\n  onCtaClick,\n  secondaryLabel = \"Connexion\",\n  onSecondaryClick,\n  className,\n}: NavbarProps) {\n  const [open, setOpen] = React.useState(false)\n\n  return (\n    <header\n      data-slot=\"navbar\"\n      className={cn(\n        \"w-full rounded-2xl border border-border bg-card/85 px-4 py-3 shadow-xs backdrop-blur-md sm:px-6\",\n        className\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-4\">\n        <div className=\"flex items-center gap-2 font-semibold tracking-tight text-foreground\">\n          {brand}\n        </div>\n\n        <nav\n          aria-label=\"Navigation principale\"\n          className=\"hidden items-center gap-6 md:flex\"\n        >\n          {links.map((link) => (\n            <a\n              key={link.label}\n              href={link.href}\n              className=\"text-sm text-muted-foreground transition-colors hover:text-foreground\"\n            >\n              {link.label}\n            </a>\n          ))}\n        </nav>\n\n        <div className=\"hidden items-center gap-2 md:flex\">\n          {secondaryLabel && (\n            <Button variant=\"ghost\" size=\"sm\" onClick={onSecondaryClick}>\n              {secondaryLabel}\n            </Button>\n          )}\n          {ctaHref ? (\n            <Button variant=\"glow\" size=\"sm\" asChild>\n              <a href={ctaHref}>{ctaLabel}</a>\n            </Button>\n          ) : (\n            <Button variant=\"glow\" size=\"sm\" onClick={onCtaClick}>\n              {ctaLabel}\n            </Button>\n          )}\n        </div>\n\n        <Button\n          variant=\"outline\"\n          size=\"icon\"\n          aria-label={open ? \"Fermer le menu\" : \"Ouvrir le menu\"}\n          aria-expanded={open}\n          onClick={() => setOpen((v) => !v)}\n          className=\"md:hidden\"\n        >\n          {open ? <X className=\"size-4\" /> : <Menu className=\"size-4\" />}\n        </Button>\n      </div>\n\n      {open && (\n        <div className=\"mt-3 flex flex-col gap-2 border-t border-border pt-3 md:hidden\">\n          {links.map((link) => (\n            <a\n              key={link.label}\n              href={link.href}\n              onClick={() => setOpen(false)}\n              className=\"rounded-lg px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground\"\n            >\n              {link.label}\n            </a>\n          ))}\n          <div className=\"mt-2 flex items-center gap-2\">\n            {secondaryLabel && (\n              <Button\n                variant=\"outline\"\n                size=\"sm\"\n                className=\"flex-1\"\n                onClick={onSecondaryClick}\n              >\n                {secondaryLabel}\n              </Button>\n            )}\n            <Button\n              variant=\"glow\"\n              size=\"sm\"\n              className=\"flex-1\"\n              onClick={onCtaClick}\n            >\n              {ctaLabel}\n            </Button>\n          </div>\n        </div>\n      )}\n    </header>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/navbar.tsx"
+    }
+  ],
+  "categories": [
+    "opensourceui",
+    "marketing",
+    "navigation"
+  ]
+}

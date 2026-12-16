@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Avatar, AvatarImage, AvatarFallback, and AvatarGroup with status dots and image fallback.",
+  "files": [
+    {
+      "path": "registry/default/ui/avatar.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface AvatarProps extends React.ComponentProps<\"span\"> {\n  size?: \"sm\" | \"default\" | \"lg\"\n  status?: \"online\" | \"offline\" | \"busy\"\n}\n\nconst SIZE_CLASSES = {\n  sm: \"size-8 text-xs\",\n  default: \"size-10 text-sm\",\n  lg: \"size-12 text-base\",\n}\n\nconst STATUS_CLASSES = {\n  online: \"bg-brand-secondary\",\n  offline: \"bg-muted-foreground\",\n  busy: \"bg-destructive\",\n}\n\nfunction Avatar({\n  className,\n  size = \"default\",\n  status,\n  children,\n  ...props\n}: AvatarProps) {\n  return (\n    <span\n      data-slot=\"avatar\"\n      className={cn(\n        \"relative inline-flex shrink-0 items-center justify-center rounded-full border border-border bg-muted font-medium text-foreground select-none\",\n        SIZE_CLASSES[size],\n        className\n      )}\n      {...props}\n    >\n      <span className=\"flex size-full items-center justify-center overflow-hidden rounded-full\">\n        {children}\n      </span>\n      {status && (\n        <span\n          aria-label={status}\n          className={cn(\n            \"absolute right-0 bottom-0 block size-2.5 rounded-full ring-2 ring-background\",\n            STATUS_CLASSES[status]\n          )}\n        />\n      )}\n    </span>\n  )\n}\n\nfunction AvatarImage({\n  className,\n  src,\n  alt = \"\",\n  onError,\n  ...props\n}: React.ComponentProps<\"img\">) {\n  const [failed, setFailed] = React.useState(false)\n\n  if (!src || failed) return null\n\n  return (\n    <img\n      data-slot=\"avatar-image\"\n      src={src}\n      alt={alt}\n      onError={(e) => {\n        setFailed(true)\n        onError?.(e)\n      }}\n      className={cn(\"aspect-square size-full object-cover\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarFallback({\n  className,\n  ...props\n}: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"avatar-fallback\"\n      className={cn(\n        \"flex size-full items-center justify-center rounded-full bg-secondary text-secondary-foreground font-semibold\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarGroup({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"avatar-group\"\n      className={cn(\n        \"flex items-center -space-x-2.5 [&>[data-slot=avatar]]:ring-2 [&>[data-slot=avatar]]:ring-background\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Avatar, AvatarImage, AvatarFallback, AvatarGroup }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "shadcn",
+    "base",
+    "display"
+  ]
+}

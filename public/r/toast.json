@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:component",
+  "title": "Toast Notifications",
+  "description": "Sonner-style stacked animated toast notifications with ToastProvider, useToast hook, and semantic variants.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/default/app/toast.tsx",
+      "content": "import * as React from \"react\"\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\"\nimport { AlertTriangle, CheckCircle2, Info, X } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type ToastVariant = \"default\" | \"brand\" | \"destructive\"\n\nexport interface ToastItem {\n  id: string\n  title: string\n  description?: string\n  variant?: ToastVariant\n  duration?: number\n}\n\ninterface ToastContextValue {\n  toasts: ToastItem[]\n  toast: (item: Omit<ToastItem, \"id\">) => string\n  dismiss: (id: string) => void\n}\n\nconst ToastContext = React.createContext<ToastContextValue | null>(null)\n\nexport function ToastProvider({ children }: { children: React.ReactNode }) {\n  const [toasts, setToasts] = React.useState<ToastItem[]>([])\n\n  const dismiss = React.useCallback((id: string) => {\n    setToasts((prev) => prev.filter((t) => t.id !== id))\n  }, [])\n\n  const toast = React.useCallback(\n    (item: Omit<ToastItem, \"id\">) => {\n      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`\n      const duration = item.duration ?? 3600\n      setToasts((prev) => [...prev.slice(-3), { ...item, id }])\n      if (duration > 0) {\n        window.setTimeout(() => dismiss(id), duration)\n      }\n      return id\n    },\n    [dismiss]\n  )\n\n  return (\n    <ToastContext.Provider value={{ toasts, toast, dismiss }}>\n      {children}\n      <ToastViewport />\n    </ToastContext.Provider>\n  )\n}\n\nexport function useToast() {\n  const ctx = React.useContext(ToastContext)\n  if (!ctx) {\n    throw new Error(\"useToast must be used within <ToastProvider>\")\n  }\n  return ctx\n}\n\nexport function ToastViewport({ className }: { className?: string }) {\n  const ctx = React.useContext(ToastContext)\n  const prefersReducedMotion = useReducedMotion()\n  if (!ctx) return null\n\n  return (\n    <div\n      aria-live=\"polite\"\n      data-slot=\"toast-viewport\"\n      className={cn(\n        \"pointer-events-none fixed right-4 bottom-4 z-50 flex w-full max-w-sm flex-col gap-2.5\",\n        className\n      )}\n    >\n      <AnimatePresence initial={false}>\n        {ctx.toasts.map((item) => (\n          <motion.div\n            key={item.id}\n            layout\n            initial={\n              prefersReducedMotion\n                ? { opacity: 0 }\n                : { opacity: 0, y: 18, scale: 0.96 }\n            }\n            animate={{ opacity: 1, y: 0, scale: 1 }}\n            exit={\n              prefersReducedMotion\n                ? { opacity: 0 }\n                : { opacity: 0, y: 8, scale: 0.96 }\n            }\n            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}\n            className={cn(\n              \"pointer-events-auto flex items-start gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-xl\",\n              item.variant === \"brand\" && \"border-brand/45\",\n              item.variant === \"destructive\" && \"border-destructive/50\",\n              (!item.variant || item.variant === \"default\") && \"border-border\"\n            )}\n          >\n            <span className=\"mt-0.5 shrink-0\">\n              {item.variant === \"brand\" ? (\n                <CheckCircle2 className=\"size-4 text-brand\" />\n              ) : item.variant === \"destructive\" ? (\n                <AlertTriangle className=\"size-4 text-destructive\" />\n              ) : (\n                <Info className=\"size-4 text-muted-foreground\" />\n              )}\n            </span>\n            <div className=\"min-w-0 flex-1\">\n              <p className=\"text-sm font-medium leading-tight\">{item.title}</p>\n              {item.description && (\n                <p className=\"mt-1 text-xs text-muted-foreground\">\n                  {item.description}\n                </p>\n              )}\n            </div>\n            <button\n              type=\"button\"\n              aria-label=\"Fermer la notification\"\n              onClick={() => ctx.dismiss(item.id)}\n              className=\"rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer\"\n            >\n              <X className=\"size-3.5\" />\n            </button>\n          </motion.div>\n        ))}\n      </AnimatePresence>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/app/toast.tsx"
+    }
+  ],
+  "categories": [
+    "app",
+    "saas",
+    "feedback",
+    "sonner"
+  ]
+}

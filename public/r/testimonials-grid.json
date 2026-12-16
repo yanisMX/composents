@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-grid",
+  "type": "registry:block",
+  "title": "Testimonials Grid",
+  "description": "3-column social proof grid with ratings, highlighted cards, and Shadcn Avatar.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/blocks/testimonials-grid.tsx",
+      "content": "import { Star } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\n\nexport interface TestimonialItem {\n  id: string\n  quote: string\n  author: string\n  role: string\n  initials: string\n  avatarUrl?: string\n  rating?: number\n  featured?: boolean\n}\n\nexport interface TestimonialsGridProps {\n  items: TestimonialItem[]\n  className?: string\n}\n\nexport function TestimonialsGrid({ items, className }: TestimonialsGridProps) {\n  return (\n    <div\n      data-slot=\"testimonials-grid\"\n      className={cn(\"grid w-full grid-cols-1 gap-4 md:grid-cols-3\", className)}\n    >\n      {items.map((item) => (\n        <figure\n          key={item.id}\n          className={cn(\n            \"flex flex-col justify-between rounded-2xl border p-6 transition-all\",\n            item.featured\n              ? \"border-brand/50 bg-card shadow-[0_14px_40px_-20px_var(--brand)]\"\n              : \"border-border bg-card/80\"\n          )}\n        >\n          <div>\n            {item.rating !== undefined && (\n              <div\n                className=\"mb-3 flex items-center gap-0.5 text-brand\"\n                aria-label={`${item.rating} sur 5`}\n              >\n                {Array.from({ length: item.rating }).map((_, idx) => (\n                  <Star key={idx} className=\"size-3.5 fill-current\" />\n                ))}\n              </div>\n            )}\n            <blockquote className=\"text-sm leading-relaxed text-card-foreground\">\n              &ldquo;{item.quote}&rdquo;\n            </blockquote>\n          </div>\n\n          <figcaption className=\"mt-6 flex items-center gap-3 border-t border-border/70 pt-4\">\n            <Avatar size=\"sm\">\n              {item.avatarUrl && (\n                <AvatarImage src={item.avatarUrl} alt={item.author} />\n              )}\n              <AvatarFallback>{item.initials}</AvatarFallback>\n            </Avatar>\n            <div className=\"min-w-0\">\n              <div className=\"truncate text-sm font-semibold text-foreground\">\n                {item.author}\n              </div>\n              <div className=\"truncate text-xs text-muted-foreground\">\n                {item.role}\n              </div>\n            </div>\n          </figcaption>\n        </figure>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/testimonials-grid.tsx"
+    }
+  ],
+  "categories": [
+    "opensourceui",
+    "marketing",
+    "social-proof"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-scramble",
+  "type": "registry:component",
+  "title": "Text Scramble",
+  "description": "beUI-inspired controlled character scramble that resolves changed text cleanly while keeping screen readers on the final string.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/motion/text-scramble.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst DEFAULT_GLYPHS = \"ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&@$?/\"\n\nexport interface TextScrambleProps {\n  /** Final text revealed by the scramble animation. */\n  text: string\n  /** Maximum animation duration in milliseconds. */\n  duration?: number\n  /** Characters sampled while unresolved positions are scrambling. */\n  glyphs?: string\n  /** Replay animation on initial mount as well. Default: false */\n  scrambleOnMount?: boolean\n  /** Classes merged onto the root element. */\n  className?: string\n  /** Inline styles for the root element. */\n  style?: React.CSSProperties\n}\n\nexport function TextScramble({\n  text,\n  duration,\n  glyphs = DEFAULT_GLYPHS,\n  scrambleOnMount = false,\n  className,\n  style,\n}: TextScrambleProps) {\n  const reduce = useReducedMotion() ?? false\n  const [display, setDisplay] = React.useState(text)\n  const mounted = React.useRef(false)\n\n  React.useEffect(() => {\n    if (!mounted.current) {\n      mounted.current = true\n      if (!scrambleOnMount) {\n        setDisplay(text)\n        return\n      }\n    }\n\n    if (reduce || !glyphs) {\n      setDisplay(text)\n      return\n    }\n\n    const characters = text.split(\"\")\n    const startedAt = performance.now()\n    const animationDuration =\n      duration ?? Math.min(760, Math.max(420, characters.length * 32))\n    let frame = 0\n    let lastUpdate = 0\n\n    const tick = (now: number) => {\n      if (now - lastUpdate >= 40) {\n        lastUpdate = now\n        const progress = Math.min((now - startedAt) / animationDuration, 1)\n        const settled = Math.floor(progress * characters.length)\n        setDisplay(\n          characters\n            .map((character, index) => {\n              if (index < settled || character === \" \") return character\n              return glyphs[Math.floor(Math.random() * glyphs.length)]\n            })\n            .join(\"\")\n        )\n      }\n\n      if (now - startedAt < animationDuration) {\n        frame = requestAnimationFrame(tick)\n      } else {\n        setDisplay(text)\n      }\n    }\n\n    frame = requestAnimationFrame(tick)\n    return () => cancelAnimationFrame(frame)\n  }, [duration, glyphs, reduce, scrambleOnMount, text])\n\n  return (\n    <span\n      data-slot=\"text-scramble\"\n      className={cn(\"inline-block whitespace-pre\", className)}\n      style={style}\n    >\n      <span className=\"sr-only\">{text}</span>\n      <span aria-hidden=\"true\">{reduce ? text : display}</span>\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/motion/text-scramble.tsx"
+    }
+  ],
+  "categories": [
+    "motion",
+    "beui",
+    "typography"
+  ]
+}

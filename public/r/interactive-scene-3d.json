@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interactive-scene-3d",
+  "type": "registry:component",
+  "title": "Interactive Scene 3D (R3F)",
+  "description": "React Three Fiber + Drei sculpted TorusKnot with wireframe overlay, sparkles, and OrbitControls.",
+  "dependencies": [
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei"
+  ],
+  "devDependencies": [
+    "@types/three"
+  ],
+  "files": [
+    {
+      "path": "registry/default/three/interactive-scene-3d.tsx",
+      "content": "import * as React from \"react\"\nimport { Canvas, useFrame } from \"@react-three/fiber\"\nimport { Float, OrbitControls, Sparkles } from \"@react-three/drei\"\nimport type { Group } from \"three\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction SculptedGeometry({\n  accentColor,\n  wireframeColor,\n}: {\n  accentColor: string\n  wireframeColor: string\n}) {\n  const groupRef = React.useRef<Group>(null)\n\n  useFrame((_, delta) => {\n    if (!groupRef.current) return\n    groupRef.current.rotation.y += delta * 0.32\n    groupRef.current.rotation.x += delta * 0.12\n  })\n\n  return (\n    <Float speed={1.6} rotationIntensity={0.35} floatIntensity={0.5}>\n      <group ref={groupRef}>\n        <mesh>\n          <torusKnotGeometry args={[0.92, 0.28, 140, 24]} />\n          <meshStandardMaterial\n            color={accentColor}\n            roughness={0.22}\n            metalness={0.82}\n          />\n        </mesh>\n        <mesh scale={1.03}>\n          <torusKnotGeometry args={[0.92, 0.28, 64, 12]} />\n          <meshBasicMaterial\n            color={wireframeColor}\n            wireframe\n            transparent\n            opacity={0.22}\n          />\n        </mesh>\n      </group>\n    </Float>\n  )\n}\n\nexport interface InteractiveScene3DProps {\n  className?: string\n  accentColor?: string\n  wireframeColor?: string\n  enableZoom?: boolean\n}\n\nexport function InteractiveScene3D({\n  className,\n  accentColor = \"#6366f1\",\n  wireframeColor = \"#22d3ee\",\n  enableZoom = false,\n}: InteractiveScene3DProps) {\n  return (\n    <div\n      data-slot=\"interactive-scene-3d\"\n      className={cn(\n        \"relative h-80 w-full overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-background to-muted/40\",\n        className\n      )}\n    >\n      <React.Suspense\n        fallback={\n          <div className=\"flex h-full w-full items-center justify-center text-xs text-muted-foreground\">\n            Initialisation de la scène 3D...\n          </div>\n        }\n      >\n        <Canvas\n          dpr={[1, 2]}\n          camera={{ position: [0, 0, 4.4], fov: 42 }}\n          gl={{ antialias: true, alpha: true }}\n        >\n          <ambientLight intensity={0.65} />\n          <directionalLight position={[5, 5, 5]} intensity={1.9} />\n          <pointLight position={[-5, -3, 2]} intensity={1.4} color={wireframeColor} />\n          <SculptedGeometry\n            accentColor={accentColor}\n            wireframeColor={wireframeColor}\n          />\n          <Sparkles\n            count={45}\n            scale={5.5}\n            size={2}\n            speed={0.35}\n            color={wireframeColor}\n          />\n          <OrbitControls\n            enablePan={false}\n            enableZoom={enableZoom}\n            autoRotate\n            autoRotateSpeed={0.6}\n          />\n        </Canvas>\n      </React.Suspense>\n      <div className=\"pointer-events-none absolute right-3 bottom-3 rounded-full border border-border/80 bg-background/70 px-2.5 py-1 text-[11px] text-muted-foreground backdrop-blur-md\">\n        Glisser pour pivoter\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/three/interactive-scene-3d.tsx"
+    }
+  ],
+  "categories": [
+    "3d",
+    "r3f",
+    "three",
+    "hero"
+  ]
+}

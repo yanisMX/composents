@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-call-card",
+  "type": "registry:component",
+  "title": "Tool Call Card",
+  "description": "Collapsible agent tool-call trace showing status badge, latency, and formatted JSON input/output.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ai/tool-call-card.tsx",
+      "content": "import * as React from \"react\"\nimport {\n  CheckCircle2,\n  ChevronDown,\n  Loader2,\n  Wrench,\n  XCircle,\n} from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Badge } from \"@/components/ui/badge\"\n\nexport type ToolCallStatus = \"running\" | \"success\" | \"error\"\n\nexport interface ToolCallCardProps {\n  toolName: string\n  status: ToolCallStatus\n  durationMs?: number\n  input?: unknown\n  output?: unknown\n  defaultOpen?: boolean\n  className?: string\n}\n\nfunction formatPayload(value: unknown) {\n  if (typeof value === \"string\") return value\n  try {\n    return JSON.stringify(value, null, 2)\n  } catch {\n    return String(value)\n  }\n}\n\nexport function ToolCallCard({\n  toolName,\n  status,\n  durationMs,\n  input,\n  output,\n  defaultOpen = false,\n  className,\n}: ToolCallCardProps) {\n  const [open, setOpen] = React.useState(defaultOpen)\n\n  return (\n    <div\n      data-slot=\"tool-call-card\"\n      className={cn(\n        \"w-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground\",\n        className\n      )}\n    >\n      <button\n        type=\"button\"\n        aria-expanded={open}\n        onClick={() => setOpen((v) => !v)}\n        className=\"flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-muted/40 cursor-pointer\"\n      >\n        <div className=\"flex min-w-0 items-center gap-2\">\n          <Wrench className=\"size-3.5 shrink-0 text-muted-foreground\" />\n          <code className=\"truncate font-mono font-medium text-foreground\">\n            {toolName}\n          </code>\n          {status === \"running\" && (\n            <Badge variant=\"brand\" className=\"gap-1\">\n              <Loader2 className=\"size-3 animate-spin\" />\n              En cours\n            </Badge>\n          )}\n          {status === \"success\" && (\n            <Badge variant=\"secondary\" className=\"gap-1 text-brand-secondary\">\n              <CheckCircle2 className=\"size-3\" />\n              OK\n            </Badge>\n          )}\n          {status === \"error\" && (\n            <Badge variant=\"destructive\" className=\"gap-1\">\n              <XCircle className=\"size-3\" />\n              Erreur\n            </Badge>\n          )}\n        </div>\n\n        <div className=\"flex shrink-0 items-center gap-2 text-muted-foreground\">\n          {durationMs !== undefined && (\n            <span className=\"font-mono text-[11px]\">{durationMs} ms</span>\n          )}\n          <ChevronDown\n            className={cn(\n              \"size-3.5 transition-transform duration-200\",\n              open && \"rotate-180\"\n            )}\n          />\n        </div>\n      </button>\n\n      {open && (\n        <div className=\"space-y-3 border-t border-border bg-muted/25 p-3.5 font-mono text-[11px]\">\n          {input !== undefined && (\n            <div>\n              <p className=\"mb-1 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase\">\n                Arguments\n              </p>\n              <pre className=\"overflow-x-auto rounded-lg border border-border bg-background p-2.5 text-foreground\">\n                {formatPayload(input)}\n              </pre>\n            </div>\n          )}\n          {output !== undefined && (\n            <div>\n              <p className=\"mb-1 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase\">\n                Résultat\n              </p>\n              <pre className=\"max-h-48 overflow-auto rounded-lg border border-border bg-background p-2.5 text-foreground\">\n                {formatPayload(output)}\n              </pre>\n            </div>\n          )}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/ai/tool-call-card.tsx"
+    }
+  ],
+  "categories": [
+    "ai",
+    "agents",
+    "observability"
+  ]
+}

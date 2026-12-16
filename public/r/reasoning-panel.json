@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-panel",
+  "type": "registry:component",
+  "title": "Reasoning Panel",
+  "description": "Collapsible agent reasoning/thinking panel with streaming pulse and smooth Motion expand.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ai/reasoning-panel.tsx",
+      "content": "import * as React from \"react\"\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\"\nimport { Brain, ChevronDown } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface ReasoningPanelProps {\n  title?: string\n  durationLabel?: string\n  isStreaming?: boolean\n  defaultOpen?: boolean\n  children: React.ReactNode\n  className?: string\n}\n\nexport function ReasoningPanel({\n  title = \"Raisonnement de l'agent\",\n  durationLabel,\n  isStreaming = false,\n  defaultOpen = false,\n  children,\n  className,\n}: ReasoningPanelProps) {\n  const [open, setOpen] = React.useState(defaultOpen)\n  const prefersReducedMotion = useReducedMotion()\n\n  return (\n    <div\n      data-slot=\"reasoning-panel\"\n      className={cn(\n        \"w-full overflow-hidden rounded-xl border border-border bg-card/70\",\n        className\n      )}\n    >\n      <button\n        type=\"button\"\n        aria-expanded={open}\n        onClick={() => setOpen((v) => !v)}\n        className=\"flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-muted/40 cursor-pointer\"\n      >\n        <span className=\"flex items-center gap-2 font-medium text-muted-foreground\">\n          <Brain\n            className={cn(\n              \"size-3.5 text-brand\",\n              isStreaming && !prefersReducedMotion && \"animate-pulse\"\n            )}\n          />\n          <span className=\"text-foreground\">{title}</span>\n          {durationLabel && (\n            <span className=\"font-mono text-[11px] text-muted-foreground\">\n              • {durationLabel}\n            </span>\n          )}\n        </span>\n        <ChevronDown\n          className={cn(\n            \"size-3.5 text-muted-foreground transition-transform duration-200\",\n            open && \"rotate-180\"\n          )}\n        />\n      </button>\n\n      <AnimatePresence initial={false}>\n        {open && (\n          <motion.div\n            initial={\n              prefersReducedMotion\n                ? { opacity: 1 }\n                : { height: 0, opacity: 0 }\n            }\n            animate={{ height: \"auto\", opacity: 1 }}\n            exit={\n              prefersReducedMotion\n                ? { opacity: 0 }\n                : { height: 0, opacity: 0 }\n            }\n            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}\n            className=\"overflow-hidden border-t border-border\"\n          >\n            <div className=\"space-y-1.5 px-4 py-3 text-xs leading-relaxed text-muted-foreground\">\n              {children}\n            </div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/ai/reasoning-panel.tsx"
+    }
+  ],
+  "categories": [
+    "ai",
+    "agents",
+    "disclosure"
+  ]
+}

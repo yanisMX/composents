@@ -1,0 +1,2756 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "composents",
+  "homepage": "https://github.com/YanisMX/composents",
+  "items": [
+    {
+      "name": "theme-tokens",
+      "type": "registry:theme",
+      "title": "Composents Brand Tokens",
+      "description": "Adds --brand and --brand-secondary CSS variables and animation keyframes used across Composents.",
+      "categories": [
+        "theme",
+        "tokens"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-brand": "var(--brand)",
+          "color-brand-secondary": "var(--brand-secondary)"
+        },
+        "light": {
+          "brand": "oklch(0.6 0.22 262)",
+          "brand-secondary": "oklch(0.66 0.2 195)"
+        },
+        "dark": {
+          "brand": "oklch(0.68 0.2 262)",
+          "brand-secondary": "oklch(0.72 0.17 195)"
+        }
+      },
+      "css": {
+        "@keyframes shimmer-spin": {
+          "from": {
+            "transform": "rotate(0deg)"
+          },
+          "to": {
+            "transform": "rotate(360deg)"
+          }
+        },
+        "@keyframes gradient-x": {
+          "0%, 100%": {
+            "background-position": "0% 50%"
+          },
+          "50%": {
+            "background-position": "100% 50%"
+          }
+        },
+        "@keyframes marquee-horizontal": {
+          "from": {
+            "transform": "translateX(0)"
+          },
+          "to": {
+            "transform": "translateX(calc(-100% - var(--marquee-gap)))"
+          }
+        },
+        "@keyframes marquee-vertical": {
+          "from": {
+            "transform": "translateY(0)"
+          },
+          "to": {
+            "transform": "translateY(calc(-100% - var(--marquee-gap)))"
+          }
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Shadcn base button with CVA variants including a brand glow variant.",
+      "categories": [
+        "shadcn",
+        "base",
+        "actions"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Shadcn semantic card container with Header, Action, Content, and Footer slots.",
+      "categories": [
+        "shadcn",
+        "base",
+        "layout"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Shadcn badge with brand and glassmorphism variants.",
+      "categories": [
+        "shadcn",
+        "base",
+        "display"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Shadcn text input with optional start/end icon slots and focus ring tokens.",
+      "categories": [
+        "shadcn",
+        "base",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Accessible ARIA switch toggle with controlled/uncontrolled state and brand token styling.",
+      "categories": [
+        "shadcn",
+        "base",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Accessible Tabs, TabsList, TabsTrigger, and TabsContent built on Shadcn tokens.",
+      "categories": [
+        "shadcn",
+        "base",
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Semantic Alert banner with default, brand, and destructive CVA variants.",
+      "categories": [
+        "shadcn",
+        "base",
+        "feedback"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Avatar, AvatarImage, AvatarFallback, and AvatarGroup with status dots and image fallback.",
+      "categories": [
+        "shadcn",
+        "base",
+        "display"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "device-mockup",
+      "type": "registry:block",
+      "title": "Device Mockups (MacBook & iPhone)",
+      "description": "OpensourceUI-inspired CSS MacBook and iPhone frames adapted to Shadcn Tailwind v4 tokens.",
+      "categories": [
+        "opensourceui",
+        "marketing",
+        "mockup"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/device-mockup.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/device-mockup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:block",
+      "title": "Bento Grid",
+      "description": "Responsive BentoGrid and BentoCard layout inspired by OpensourceUI and Magic UI.",
+      "categories": [
+        "opensourceui",
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/bento-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/bento-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-cards",
+      "type": "registry:block",
+      "title": "Pricing Cards",
+      "description": "OpensourceUI-inspired SaaS pricing grid with monthly/yearly toggle, built on Shadcn Button and Badge.",
+      "categories": [
+        "opensourceui",
+        "marketing",
+        "saas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/pricing-cards.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-section",
+      "type": "registry:block",
+      "title": "Hero Section",
+      "description": "OpensourceUI-inspired SaaS hero block with announcement badge, glow backdrop, dual CTAs, and visual slot.",
+      "categories": [
+        "opensourceui",
+        "marketing",
+        "hero"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/hero-section.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:block",
+      "title": "Floating Navbar",
+      "description": "Responsive glassmorphism Navbar with brand slot, desktop links, action buttons, and mobile drawer.",
+      "categories": [
+        "opensourceui",
+        "marketing",
+        "navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/navbar.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/navbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-accordion",
+      "type": "registry:block",
+      "title": "FAQ Accordion",
+      "description": "Clean marketing FAQ accordion supporting single or multiple open panels.",
+      "categories": [
+        "opensourceui",
+        "marketing",
+        "disclosure"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/faq-accordion.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/faq-accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-grid",
+      "type": "registry:block",
+      "title": "Testimonials Grid",
+      "description": "3-column social proof grid with ratings, highlighted cards, and Shadcn Avatar.",
+      "categories": [
+        "opensourceui",
+        "marketing",
+        "social-proof"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/testimonials-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/testimonials-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stats-banner",
+      "type": "registry:block",
+      "title": "Stats Banner",
+      "description": "Responsive KPI metrics grid with trend deltas and Lucide icon badges.",
+      "categories": [
+        "opensourceui",
+        "marketing",
+        "analytics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/stats-banner.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/stats-banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "expandable-tabs",
+      "type": "registry:block",
+      "title": "Expandable Tabs",
+      "description": "beUI-inspired icon tab bar where the active tab expands into a labeled pill with a direction-aware morphing content panel.",
+      "categories": [
+        "blocks",
+        "beui",
+        "navigation"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/expandable-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/expandable-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bloom-menu",
+      "type": "registry:block",
+      "title": "Bloom Menu",
+      "description": "beUI-inspired trigger button that morphs open into a radial iris-blooming action menu grid with staggered items.",
+      "categories": [
+        "blocks",
+        "beui",
+        "navigation",
+        "overlay"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/bloom-menu.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/bloom-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "not-found-terminal",
+      "type": "registry:block",
+      "title": "404 Terminal Block",
+      "description": "beUI-inspired interactive 404 terminal window that types a failed cd command, prints 404 status with a blinking caret, and offers return actions.",
+      "categories": [
+        "blocks",
+        "beui",
+        "marketing",
+        "not-found"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/not-found-terminal.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/not-found-terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command Palette (⌘K)",
+      "description": "Keyboard-first command palette modal with live search, arrow navigation, groups, and Motion transitions.",
+      "categories": [
+        "app",
+        "saas",
+        "navigation",
+        "cmdk"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/command-palette.tsx",
+          "type": "registry:component",
+          "target": "components/app/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:component",
+      "title": "Toast Notifications",
+      "description": "Sonner-style stacked animated toast notifications with ToastProvider, useToast hook, and semantic variants.",
+      "categories": [
+        "app",
+        "saas",
+        "feedback",
+        "sonner"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/toast.tsx",
+          "type": "registry:component",
+          "target": "components/app/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:component",
+      "title": "Drawer / Bottom Sheet",
+      "description": "Vaul-style responsive bottom sheet or right slide-over panel powered by Motion springs.",
+      "categories": [
+        "app",
+        "saas",
+        "overlay",
+        "vaul"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/drawer.tsx",
+          "type": "registry:component",
+          "target": "components/app/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "Typed generic SaaS data table with search filter, sortable columns, and pagination.",
+      "categories": [
+        "app",
+        "saas",
+        "data",
+        "kibo"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/app/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-dropzone",
+      "type": "registry:component",
+      "title": "File Dropzone",
+      "description": "Kibo/Origin UI-style drag-and-drop file uploader with size limits and file list management.",
+      "categories": [
+        "app",
+        "saas",
+        "form",
+        "kibo",
+        "originui"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/file-dropzone.tsx",
+          "type": "registry:component",
+          "target": "components/app/file-dropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:component",
+      "title": "OTP Input",
+      "description": "beUI-inspired animated code input (numeric or alphanumeric) with rolling characters, blinking caret, error shake, and success checkmark.",
+      "categories": [
+        "app",
+        "saas",
+        "form",
+        "beui"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/otp-input.tsx",
+          "type": "registry:component",
+          "target": "components/app/otp-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:component",
+      "title": "File Tree",
+      "description": "beUI-inspired composable file and folder tree with springing branches, gliding selection indicator, and full keyboard navigation.",
+      "categories": [
+        "app",
+        "saas",
+        "navigation",
+        "beui"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/file-tree.tsx",
+          "type": "registry:component",
+          "target": "components/app/file-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification Stack",
+      "description": "beUI-inspired compact stacked notification cards that fan out smoothly on hover, focus, or tap.",
+      "categories": [
+        "app",
+        "saas",
+        "feedback",
+        "beui"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/notification-stack.tsx",
+          "type": "registry:component",
+          "target": "components/app/notification-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "beUI-inspired spring-morphing inline SVG sparkline with monotone/linear/step curves, delta badge, and interactive sample scrubbing.",
+      "categories": [
+        "app",
+        "saas",
+        "analytics",
+        "charts",
+        "beui"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/sparkline.tsx",
+          "type": "registry:component",
+          "target": "components/app/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "adaptive-stepper",
+      "type": "registry:component",
+      "title": "Adaptive Stepper",
+      "description": "beUI-inspired composable numeric stepper whose controls adapt at min/max bounds while digits roll between steps.",
+      "categories": [
+        "app",
+        "saas",
+        "form",
+        "beui"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/adaptive-stepper.tsx",
+          "type": "registry:component",
+          "target": "components/app/adaptive-stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-selector",
+      "type": "registry:component",
+      "title": "Color Selector",
+      "description": "beUI-inspired animated color swatches with a spring-gliding selection ring, press feedback, and native radio keyboard navigation.",
+      "categories": [
+        "app",
+        "saas",
+        "form",
+        "beui"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/color-selector.tsx",
+          "type": "registry:component",
+          "target": "components/app/color-selector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "Animated Pagination",
+      "description": "beUI-inspired page navigation with a gliding active pill, sliding page window, and quick-jump ellipses.",
+      "categories": [
+        "app",
+        "saas",
+        "navigation",
+        "beui"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/pagination.tsx",
+          "type": "registry:component",
+          "target": "components/app/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:component",
+      "title": "Animated Breadcrumb",
+      "description": "beUI-inspired composable breadcrumb navigation with soft path transitions and an overflow menu for long trails.",
+      "categories": [
+        "app",
+        "saas",
+        "navigation",
+        "beui"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "components/app/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bouncy-accordion",
+      "type": "registry:component",
+      "title": "Bouncy Accordion",
+      "description": "beUI-inspired single-open accordion with weighted spring layout, icon rows, and reduced-motion-safe content reveals.",
+      "categories": [
+        "app",
+        "saas",
+        "disclosure",
+        "beui"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/bouncy-accordion.tsx",
+          "type": "registry:component",
+          "target": "components/app/bouncy-accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "range-slider-fluid",
+      "type": "registry:component",
+      "title": "Fluid Range Slider",
+      "description": "beUI-inspired thumbless fluid slider with liquid cap fill and automatic contrast-inverting labels.",
+      "categories": [
+        "app",
+        "saas",
+        "form",
+        "beui"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/range-slider-fluid.tsx",
+          "type": "registry:component",
+          "target": "components/app/range-slider-fluid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "poll-vote",
+      "type": "registry:component",
+      "title": "Poll Vote",
+      "description": "beUI-inspired one-tap poll widget with animated check ring, cascading percentage bars, and rolling vote totals.",
+      "categories": [
+        "app",
+        "saas",
+        "feedback",
+        "beui"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/poll-vote.tsx",
+          "type": "registry:component",
+          "target": "components/app/poll-vote.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task-check",
+      "type": "registry:component",
+      "title": "Task Check",
+      "description": "beUI-inspired tactile to-do row with bouncy checkmark, ripple burst, and animated wavy strikethrough stroke.",
+      "categories": [
+        "app",
+        "saas",
+        "form",
+        "beui"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/task-check.tsx",
+          "type": "registry:component",
+          "target": "components/app/task-check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:component",
+      "title": "Donut Chart",
+      "description": "beUI-inspired animated SVG donut chart with rounded share segments, linked center readout, and interactive legend.",
+      "categories": [
+        "app",
+        "saas",
+        "analytics",
+        "charts",
+        "beui"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/donut-chart.tsx",
+          "type": "registry:component",
+          "target": "components/app/donut-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "AI chat prompt box with auto-resize textarea, attachment chips, toolbar slot, and streaming stop action.",
+      "categories": [
+        "ai",
+        "agents",
+        "chat",
+        "form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/prompt-input.tsx",
+          "type": "registry:component",
+          "target": "components/ai/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-message",
+      "type": "registry:component",
+      "title": "Chat Message",
+      "description": "User and assistant chat bubble with Avatar, streaming cursor, timestamp, and one-click copy.",
+      "categories": [
+        "ai",
+        "agents",
+        "chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/chat-message.tsx",
+          "type": "registry:component",
+          "target": "components/ai/chat-message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool-call-card",
+      "type": "registry:component",
+      "title": "Tool Call Card",
+      "description": "Collapsible agent tool-call trace showing status badge, latency, and formatted JSON input/output.",
+      "categories": [
+        "ai",
+        "agents",
+        "observability"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/tool-call-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/tool-call-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reasoning-panel",
+      "type": "registry:component",
+      "title": "Reasoning Panel",
+      "description": "Collapsible agent reasoning/thinking panel with streaming pulse and smooth Motion expand.",
+      "categories": [
+        "ai",
+        "agents",
+        "disclosure"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/reasoning-panel.tsx",
+          "type": "registry:component",
+          "target": "components/ai/reasoning-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-selector",
+      "type": "registry:component",
+      "title": "Model Selector",
+      "description": "Searchable AI model picker dropdown with provider metadata, context window, and capability badges.",
+      "categories": [
+        "ai",
+        "agents",
+        "form"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/model-selector.tsx",
+          "type": "registry:component",
+          "target": "components/ai/model-selector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice Orb",
+      "description": "beUI-inspired WebGL liquid sphere whose surface and silhouette breathe and react to normalized voice activity or an AnalyserNode.",
+      "categories": [
+        "ai",
+        "agents",
+        "voice",
+        "shader",
+        "beui"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/voice-orb.tsx",
+          "type": "registry:component",
+          "target": "components/ai/voice-orb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "citations",
+      "type": "registry:component",
+      "title": "Citations",
+      "description": "beUI-inspired inline citation markers paired with a collapsible, animated source list for grounded AI agent answers.",
+      "categories": [
+        "ai",
+        "agents",
+        "chat",
+        "beui"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/citations.tsx",
+          "type": "registry:component",
+          "target": "components/ai/citations.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking-shimmer",
+      "type": "registry:component",
+      "title": "Thinking Shimmer",
+      "description": "beUI-inspired quiet gradient shimmer keeping an AI agent's current status readable while work continues.",
+      "categories": [
+        "ai",
+        "agents",
+        "loading",
+        "beui"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/thinking-shimmer.tsx",
+          "type": "registry:component",
+          "target": "components/ai/thinking-shimmer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-progress",
+      "type": "registry:component",
+      "title": "Agent Progress",
+      "description": "beUI-inspired compact AI activity glyph, action verb, and live tabular timer for longer-running agent work.",
+      "categories": [
+        "ai",
+        "agents",
+        "loading",
+        "observability",
+        "beui"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/agent-progress.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "todo-list",
+      "type": "registry:component",
+      "title": "Agent Todo List",
+      "description": "beUI-inspired collapsible AI agent task plan with morphing status marks, completion counter, and smooth list updates.",
+      "categories": [
+        "ai",
+        "agents",
+        "observability",
+        "beui"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/todo-list.tsx",
+          "type": "registry:component",
+          "target": "components/ai/todo-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-generation",
+      "type": "registry:component",
+      "title": "Image Generation",
+      "description": "beUI-inspired stable generated-image surface transitioning from queued shimmer through progressive refinement to a sharp result.",
+      "categories": [
+        "ai",
+        "agents",
+        "media",
+        "beui"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ai/image-generation.tsx",
+          "type": "registry:component",
+          "target": "components/ai/image-generation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:component",
+      "title": "Spotlight Card",
+      "description": "Aceternity/Magic UI-style cursor-following radial spotlight card powered by Motion.",
+      "categories": [
+        "motion",
+        "magicui",
+        "aceternity",
+        "card"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/spotlight-card.tsx",
+          "type": "registry:component",
+          "target": "components/motion/spotlight-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shimmer-button",
+      "type": "registry:component",
+      "title": "Shimmer Button",
+      "description": "Magic UI-style animated rotating conic-gradient shimmer border button with Motion spring feedback.",
+      "categories": [
+        "motion",
+        "magicui",
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "css": {
+        "@keyframes shimmer-spin": {
+          "from": {
+            "transform": "rotate(0deg)"
+          },
+          "to": {
+            "transform": "rotate(360deg)"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "registry/default/motion/shimmer-button.tsx",
+          "type": "registry:component",
+          "target": "components/motion/shimmer-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animated-beam",
+      "type": "registry:component",
+      "title": "Animated Beam",
+      "description": "Magic UI-style animated SVG energy beam dynamically connecting two DOM refs.",
+      "categories": [
+        "motion",
+        "magicui",
+        "diagram"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/animated-beam.tsx",
+          "type": "registry:component",
+          "target": "components/motion/animated-beam.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:component",
+      "title": "Text Reveal (BlurFade & Gradient)",
+      "description": "BlurFade entrance animation and AnimatedGradientText with prefers-reduced-motion support.",
+      "categories": [
+        "motion",
+        "magicui",
+        "typography"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "css": {
+        "@keyframes gradient-x": {
+          "0%, 100%": {
+            "background-position": "0% 50%"
+          },
+          "50%": {
+            "background-position": "100% 50%"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "registry/default/motion/text-reveal.tsx",
+          "type": "registry:component",
+          "target": "components/motion/text-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "Magic UI-style infinite horizontal or vertical marquee with pause-on-hover and edge fade mask.",
+      "categories": [
+        "motion",
+        "magicui",
+        "social-proof"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "css": {
+        "@keyframes marquee-horizontal": {
+          "from": {
+            "transform": "translateX(0)"
+          },
+          "to": {
+            "transform": "translateX(calc(-100% - var(--marquee-gap)))"
+          }
+        },
+        "@keyframes marquee-vertical": {
+          "from": {
+            "transform": "translateY(0)"
+          },
+          "to": {
+            "transform": "translateY(calc(-100% - var(--marquee-gap)))"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "registry/default/motion/marquee.tsx",
+          "type": "registry:component",
+          "target": "components/motion/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:component",
+      "title": "Number Ticker",
+      "description": "Magic UI-style spring-animated counting number triggered on view with locale formatting.",
+      "categories": [
+        "motion",
+        "magicui",
+        "analytics"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/number-ticker.tsx",
+          "type": "registry:component",
+          "target": "components/motion/number-ticker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:component",
+      "title": "Magnification Dock",
+      "description": "macOS / Magic UI-style interactive magnification Dock with cursor-proximity spring scaling.",
+      "categories": [
+        "motion",
+        "magicui",
+        "aceternity",
+        "navigation"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/dock.tsx",
+          "type": "registry:component",
+          "target": "components/motion/dock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "border-beam",
+      "type": "registry:component",
+      "title": "Border Beam",
+      "description": "Magic UI-style animated light beam traveling around a rounded card border.",
+      "categories": [
+        "motion",
+        "magicui",
+        "decoration"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/border-beam.tsx",
+          "type": "registry:component",
+          "target": "components/motion/border-beam.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:component",
+      "title": "Magnetic Button",
+      "description": "Cursor-attracted magnetic CTA button powered by Motion springs with smooth snap-back.",
+      "categories": [
+        "motion",
+        "aceternity",
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/magnetic-button.tsx",
+          "type": "registry:component",
+          "target": "components/motion/magnetic-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dynamic-island",
+      "type": "registry:component",
+      "title": "Dynamic Island",
+      "description": "beUI-inspired iOS-style morphing pill that springs smoothly between compact and expanded live activity views with blur crossfades.",
+      "categories": [
+        "motion",
+        "beui",
+        "feedback",
+        "navigation"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/dynamic-island.tsx",
+          "type": "registry:component",
+          "target": "components/motion/dynamic-island.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-action-button",
+      "type": "registry:component",
+      "title": "Hold Action Button",
+      "description": "beUI-inspired hold-to-confirm CTA button with vertical or horizontal animated liquid wave fill and early-release cancel.",
+      "categories": [
+        "motion",
+        "beui",
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/hold-action-button.tsx",
+          "type": "registry:component",
+          "target": "components/motion/hold-action-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-scramble",
+      "type": "registry:component",
+      "title": "Text Scramble",
+      "description": "beUI-inspired controlled character scramble that resolves changed text cleanly while keeping screen readers on the final string.",
+      "categories": [
+        "motion",
+        "beui",
+        "typography"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/text-scramble.tsx",
+          "type": "registry:component",
+          "target": "components/motion/text-scramble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "before-after-slider",
+      "type": "registry:component",
+      "title": "Before After Slider",
+      "description": "beUI-inspired draggable comparison frame with a velocity-bending curved divider, parting chevrons, and full keyboard support.",
+      "categories": [
+        "motion",
+        "beui",
+        "media"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/before-after-slider.tsx",
+          "type": "registry:component",
+          "target": "components/motion/before-after-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-action-button",
+      "type": "registry:component",
+      "title": "Slide Action Button",
+      "description": "beUI-inspired slide-to-confirm pill button where dragging the thumb to the end triggers the action and early release springs back.",
+      "categories": [
+        "motion",
+        "beui",
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/slide-action-button.tsx",
+          "type": "registry:component",
+          "target": "components/motion/slide-action-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "expanding-arrow-button",
+      "type": "registry:component",
+      "title": "Expanding Arrow Button",
+      "description": "beUI-inspired CTA button with an accent tile that expands into a dotted arrow trail on hover or focus.",
+      "categories": [
+        "motion",
+        "beui",
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/expanding-arrow-button.tsx",
+          "type": "registry:component",
+          "target": "components/motion/expanding-arrow-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-stateful",
+      "type": "registry:component",
+      "title": "Stateful Button",
+      "description": "beUI-inspired action button transitioning smoothly across idle, loading, success, and error states with blur-swap slots and morphing width.",
+      "categories": [
+        "motion",
+        "beui",
+        "actions"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/button-stateful.tsx",
+          "type": "registry:component",
+          "target": "components/motion/button-stateful.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-metallic",
+      "type": "registry:component",
+      "title": "Metallic Button",
+      "description": "beUI-inspired chrome-rimmed button with a subtle drifting sheen and traveling reflection on hover.",
+      "categories": [
+        "motion",
+        "beui",
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/button-metallic.tsx",
+          "type": "registry:component",
+          "target": "components/motion/button-metallic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "like-button",
+      "type": "registry:component",
+      "title": "Like Button",
+      "description": "beUI-inspired heart toggle that pops, throws a ring of sparks, and rolls its count smoothly when liked.",
+      "categories": [
+        "motion",
+        "beui",
+        "micro-interaction"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/like-button.tsx",
+          "type": "registry:component",
+          "target": "components/motion/like-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:component",
+      "title": "Copy Button",
+      "description": "beUI-inspired copy button that tints, blurs the icon into a drawn check, and morphs Copy letter-by-letter into Copied.",
+      "categories": [
+        "motion",
+        "beui",
+        "micro-interaction"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/copy-button.tsx",
+          "type": "registry:component",
+          "target": "components/motion/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "star-rating",
+      "type": "registry:component",
+      "title": "Star Rating",
+      "description": "beUI-inspired interactive star rating where selection ripples down the row with hopping stars and sparks.",
+      "categories": [
+        "motion",
+        "beui",
+        "micro-interaction",
+        "form"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/star-rating.tsx",
+          "type": "registry:component",
+          "target": "components/motion/star-rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confetti",
+      "type": "registry:component",
+      "title": "Confetti Burst",
+      "description": "beUI-inspired zero-dependency imperative canvas confetti() burst helper and ConfettiButton for celebration moments.",
+      "categories": [
+        "motion",
+        "beui",
+        "micro-interaction",
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/confetti.tsx",
+          "type": "registry:component",
+          "target": "components/motion/confetti.tsx"
+        }
+      ]
+    },
+    {
+      "name": "click-burst",
+      "type": "registry:component",
+      "title": "Click Burst",
+      "description": "beUI-inspired wrapper that fires a crisp burst of particles from the exact pointer click coordinate.",
+      "categories": [
+        "motion",
+        "beui",
+        "micro-interaction"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/click-burst.tsx",
+          "type": "registry:component",
+          "target": "components/motion/click-burst.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-morph",
+      "type": "registry:component",
+      "title": "Text Morph",
+      "description": "beUI-inspired character-level morphing text where shared letters glide into place while added letters spring in.",
+      "categories": [
+        "motion",
+        "beui",
+        "typography"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/text-morph.tsx",
+          "type": "registry:component",
+          "target": "components/motion/text-morph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-shimmer",
+      "type": "registry:component",
+      "title": "Text Shimmer",
+      "description": "beUI-inspired animated gradient sweep across text for loading or subtle emphasis with reduced-motion fallback.",
+      "categories": [
+        "motion",
+        "beui",
+        "typography"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/text-shimmer.tsx",
+          "type": "registry:component",
+          "target": "components/motion/text-shimmer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "digit-swap",
+      "type": "registry:component",
+      "title": "Digit Swap",
+      "description": "beUI-inspired fixed-slot rolling digits with directional transitions, stagger, and suffix styling.",
+      "categories": [
+        "motion",
+        "beui",
+        "analytics",
+        "typography"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/digit-swap.tsx",
+          "type": "registry:component",
+          "target": "components/motion/digit-swap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:component",
+      "title": "Multi-Variant Loader",
+      "description": "beUI-inspired loading indicator with 17 variants (spinner, dots, bars, dot-matrix, morph, comet, newton, helix, ascii, percent) using currentColor.",
+      "categories": [
+        "motion",
+        "beui",
+        "loading"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/loader.tsx",
+          "type": "registry:component",
+          "target": "components/motion/loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-icon",
+      "type": "registry:component",
+      "title": "Morphing Status Icon",
+      "description": "beUI-inspired single SVG status icon that morphs from a breathing syncing arc into success, warning, or error badges.",
+      "categories": [
+        "motion",
+        "beui",
+        "feedback"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/status-icon.tsx",
+          "type": "registry:component",
+          "target": "components/motion/status-icon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card-3d",
+      "type": "registry:component",
+      "title": "3D Tilt Card (CSS Perspective)",
+      "description": "Aceternity-style zero-WebGL interactive 3D perspective card with floating Z-depth layers.",
+      "categories": [
+        "3d",
+        "aceternity",
+        "card",
+        "lightweight"
+      ],
+      "files": [
+        {
+          "path": "registry/default/three/tilt-card-3d.tsx",
+          "type": "registry:component",
+          "target": "components/three/tilt-card-3d.tsx"
+        }
+      ]
+    },
+    {
+      "name": "floating-orb-3d",
+      "type": "registry:component",
+      "title": "Floating Orb 3D (R3F)",
+      "description": "Interactive React Three Fiber + Drei distorted metallic 3D sphere with mouse parallax.",
+      "categories": [
+        "3d",
+        "r3f",
+        "three",
+        "hero"
+      ],
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@react-three/drei"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "registry/default/three/floating-orb-3d.tsx",
+          "type": "registry:component",
+          "target": "components/three/floating-orb-3d.tsx"
+        }
+      ]
+    },
+    {
+      "name": "interactive-scene-3d",
+      "type": "registry:component",
+      "title": "Interactive Scene 3D (R3F)",
+      "description": "React Three Fiber + Drei sculpted TorusKnot with wireframe overlay, sparkles, and OrbitControls.",
+      "categories": [
+        "3d",
+        "r3f",
+        "three",
+        "hero"
+      ],
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@react-three/drei"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "registry/default/three/interactive-scene-3d.tsx",
+          "type": "registry:component",
+          "target": "components/three/interactive-scene-3d.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Arc UI-inspired accessible modal dialog with portal rendering, focus trap, Escape/backdrop dismissal, and spring motion.",
+      "categories": [
+        "shadcn",
+        "arcui",
+        "base",
+        "overlay"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "@radix-ui/react-slot"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Arc UI-inspired viewport-aware floating popover with auto-flipping placement, outside-click dismissal, and directional spring motion.",
+      "categories": [
+        "shadcn",
+        "arcui",
+        "base",
+        "overlay"
+      ],
+      "dependencies": [
+        "motion",
+        "@radix-ui/react-slot"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Arc UI-inspired delay-aware accessible tooltip with shared skip-delay warmth window and directional placement.",
+      "categories": [
+        "shadcn",
+        "arcui",
+        "base",
+        "overlay"
+      ],
+      "dependencies": [
+        "motion",
+        "@radix-ui/react-slot"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Arc UI-inspired dropdown menu with full Arrow/Home/End/typeahead keyboard navigation and spring-gliding active item highlight.",
+      "categories": [
+        "shadcn",
+        "arcui",
+        "base",
+        "overlay",
+        "navigation"
+      ],
+      "dependencies": [
+        "motion",
+        "@radix-ui/react-slot"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scrub-input",
+      "type": "registry:component",
+      "title": "Scrub Input",
+      "description": "Arc UI-inspired inspector number input with pointer-lock label scrubbing, arithmetic expressions, unit cycling, and rubber-band limits.",
+      "categories": [
+        "app",
+        "arcui",
+        "form",
+        "input"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/scrub-input.tsx",
+          "type": "registry:component",
+          "target": "components/app/scrub-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "Tag Input",
+      "description": "Arc UI-inspired spring-animated tag input with gliding keyboard selection ring, wrapping height spring, and duplicate pulse feedback.",
+      "categories": [
+        "app",
+        "arcui",
+        "form",
+        "input"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/tag-input.tsx",
+          "type": "registry:component",
+          "target": "components/app/tag-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-recorder",
+      "type": "registry:component",
+      "title": "Shortcut Recorder",
+      "description": "Arc UI-inspired platform-aware keyboard shortcut recorder, keycap primitives, and live-highlighting shortcut cheatsheet.",
+      "categories": [
+        "app",
+        "arcui",
+        "form",
+        "keyboard"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/shortcut-recorder.tsx",
+          "type": "registry:component",
+          "target": "components/app/shortcut-recorder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "elastic-slider",
+      "type": "registry:component",
+      "title": "Elastic Slider",
+      "description": "Arc UI-inspired elastic range slider with rubber-band overstretch, velocity-swaying floating bubble, and magnetic detent marks.",
+      "categories": [
+        "app",
+        "arcui",
+        "form",
+        "slider"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/elastic-slider.tsx",
+          "type": "registry:component",
+          "target": "components/app/elastic-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:component",
+      "title": "Segmented Control",
+      "description": "Arc UI-inspired spring-gliding segmented control with shared-element pill indicator, roving tabindex, and overflow scroll fades.",
+      "categories": [
+        "app",
+        "arcui",
+        "form",
+        "navigation"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "components/app/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "morph-select",
+      "type": "registry:component",
+      "title": "Morph Select",
+      "description": "Arc UI-inspired morphing combobox select whose trigger expands smoothly into a searchable grouped listbox with gliding row highlight.",
+      "categories": [
+        "app",
+        "arcui",
+        "form",
+        "select"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/morph-select.tsx",
+          "type": "registry:component",
+          "target": "components/app/morph-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:component",
+      "title": "Inline Edit",
+      "description": "Arc UI-inspired zero-layout-shift click-to-edit text field with caret-at-click placement, optimistic async save, and failure rollback.",
+      "categories": [
+        "app",
+        "arcui",
+        "form",
+        "input"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/inline-edit.tsx",
+          "type": "registry:component",
+          "target": "components/app/inline-edit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:component",
+      "title": "Password Strength",
+      "description": "Arc UI-inspired password creation input with 4-segment strength meter, drawn rule checkmarks, rolling counter, and error shake.",
+      "categories": [
+        "app",
+        "arcui",
+        "form",
+        "auth"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/password-strength.tsx",
+          "type": "registry:component",
+          "target": "components/app/password-strength.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "registry:component",
+      "title": "Bottom Sheet",
+      "description": "Arc UI-inspired mobile-friendly bottom sheet with multi-detent snap points, velocity flick-to-dismiss physics, and focus trap.",
+      "categories": [
+        "app",
+        "arcui",
+        "overlay",
+        "mobile"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "@radix-ui/react-slot"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/bottom-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/app/bottom-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "type": "registry:component",
+      "title": "Resizable Panels",
+      "description": "Arc UI-inspired horizontal and vertical split-pane layout with pointer/keyboard resizing, collapsible snap tabs, and double-click reset.",
+      "categories": [
+        "app",
+        "arcui",
+        "layout",
+        "saas"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/resizable-panels.tsx",
+          "type": "registry:component",
+          "target": "components/app/resizable-panels.tsx"
+        }
+      ]
+    },
+    {
+      "name": "expandable-card",
+      "type": "registry:component",
+      "title": "Expandable Card",
+      "description": "Arc UI-inspired spring-morphing expandable card with rolling description text, collapsed preview, and Escape-to-collapse.",
+      "categories": [
+        "app",
+        "arcui",
+        "disclosure",
+        "card"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/expandable-card.tsx",
+          "type": "registry:component",
+          "target": "components/app/expandable-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog-feed",
+      "type": "registry:block",
+      "title": "Changelog Feed",
+      "description": "Arc UI-inspired filterable, month-grouped product changelog feed with expandable entries, previews, and morphing subscribe pill.",
+      "categories": [
+        "blocks",
+        "arcui",
+        "marketing",
+        "product"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/changelog-feed.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/changelog-feed.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-comparison",
+      "type": "registry:block",
+      "title": "Plan Comparison",
+      "description": "Arc UI-inspired side-by-side plan comparison matrix with animated monthly/yearly pricing, differences-only filter, and selection rail.",
+      "categories": [
+        "blocks",
+        "arcui",
+        "marketing",
+        "pricing"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/plan-comparison.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/plan-comparison.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table",
+      "type": "registry:block",
+      "title": "Comparison Table",
+      "description": "Arc UI-inspired multi-competitor feature comparison table with sticky headers, differences-only filter, and mobile competitor picker.",
+      "categories": [
+        "blocks",
+        "arcui",
+        "marketing",
+        "table"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/comparison-table.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/comparison-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:block",
+      "title": "Page Header",
+      "description": "Arc UI-inspired scroll-condensing project page header with overflow actions, animated section tabs, and inline copy feedback.",
+      "categories": [
+        "blocks",
+        "arcui",
+        "app",
+        "navigation"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/page-header.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "Site Footer",
+      "description": "Arc UI-inspired multi-variant site footer (columns + newsletter, minimal row, oversized brand arch) with system status and social links.",
+      "categories": [
+        "blocks",
+        "arcui",
+        "marketing",
+        "navigation"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/site-footer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-section",
+      "type": "registry:block",
+      "title": "CTA Section",
+      "description": "Arc UI-inspired call-to-action block in centered, split (with animated workspace setup preview), and dismissible banner variants.",
+      "categories": [
+        "blocks",
+        "arcui",
+        "marketing",
+        "conversion"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/cta-section.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/cta-section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-signup",
+      "type": "registry:block",
+      "title": "Newsletter Signup",
+      "description": "Arc UI-inspired inline or card newsletter signup with animated issue stack delivery and live reader counter.",
+      "categories": [
+        "blocks",
+        "arcui",
+        "marketing",
+        "form"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/newsletter-signup.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/newsletter-signup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Arc UI-inspired keyboard key caps that adapt to Mac or PC, sink while the real key is held, and can trigger the shortcut.",
+      "categories": [
+        "shadcn",
+        "arcui",
+        "base",
+        "keyboard"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "activity-heatmap",
+      "type": "registry:component",
+      "title": "Activity Heatmap",
+      "description": "Arc UI-inspired contribution calendar with a reveal wave, gliding tooltip, level highlighting, and arrow-key navigation.",
+      "categories": [
+        "app",
+        "arcui",
+        "data",
+        "chart"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/activity-heatmap.tsx",
+          "type": "registry:component",
+          "target": "components/app/activity-heatmap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gauge",
+      "type": "registry:component",
+      "title": "Gauge",
+      "description": "Arc UI-inspired 270-degree ring gauge with threshold tones, spring fill, and a rolling percentage readout.",
+      "categories": [
+        "app",
+        "arcui",
+        "data",
+        "chart"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/gauge.tsx",
+          "type": "registry:component",
+          "target": "components/app/gauge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:component",
+      "title": "Metric Card",
+      "description": "Arc UI-inspired compact KPI card with an animated number, trend badge, and in-place text swaps.",
+      "categories": [
+        "app",
+        "arcui",
+        "data",
+        "dashboard"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/number-ticker.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/metric-card.tsx",
+          "type": "registry:component",
+          "target": "components/app/metric-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:component",
+      "title": "Usage Meter",
+      "description": "Arc UI-inspired segmented quota meter with near-limit and over-limit states, rolling numbers, and an interactive legend.",
+      "categories": [
+        "app",
+        "arcui",
+        "data",
+        "billing"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/usage-meter.tsx",
+          "type": "registry:component",
+          "target": "components/app/usage-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist",
+      "type": "registry:component",
+      "title": "Onboarding Checklist",
+      "description": "Arc UI-inspired getting-started checklist with async steps, a progress ring, and a collapsible completed group.",
+      "categories": [
+        "app",
+        "arcui",
+        "onboarding",
+        "form"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/onboarding-checklist.tsx",
+          "type": "registry:component",
+          "target": "components/app/onboarding-checklist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:component",
+      "title": "Timeline",
+      "description": "Arc UI-inspired activity feed grouped by day with sticky labels, a self-drawing line, and expandable rows.",
+      "categories": [
+        "app",
+        "arcui",
+        "data",
+        "feed"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/timeline.tsx",
+          "type": "registry:component",
+          "target": "components/app/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:component",
+      "title": "JSON Viewer",
+      "description": "Arc UI-inspired collapsible JSON tree with search, paging, copy value or path, and full keyboard navigation.",
+      "categories": [
+        "app",
+        "arcui",
+        "data",
+        "developer"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/json-viewer.tsx",
+          "type": "registry:component",
+          "target": "components/app/json-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "Arc UI-inspired source code block with lightweight highlighting, copy action, and spring expand or collapse.",
+      "categories": [
+        "app",
+        "arcui",
+        "developer",
+        "content"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/code-block.tsx",
+          "type": "registry:component",
+          "target": "components/app/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "Arc UI-inspired empty state whose icon, title, and description morph in place after an action.",
+      "categories": [
+        "app",
+        "arcui",
+        "feedback"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/app/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:component",
+      "title": "Split Button",
+      "description": "Arc UI-inspired primary action joined to a menu, with a label and icon that morph in place.",
+      "categories": [
+        "app",
+        "arcui",
+        "button",
+        "menu"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/split-button.tsx",
+          "type": "registry:component",
+          "target": "components/app/split-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirm-morph",
+      "type": "registry:component",
+      "title": "Confirm Morph",
+      "description": "Arc UI-inspired button that asks for confirmation in place by press, hold, or countdown, with pending, undo, and retry states.",
+      "categories": [
+        "app",
+        "arcui",
+        "button",
+        "feedback"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/confirm-morph.tsx",
+          "type": "registry:component",
+          "target": "components/app/confirm-morph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swipe-actions",
+      "type": "registry:component",
+      "title": "Swipe Actions",
+      "description": "Arc UI-inspired inbox-style list rows with swipe actions, full-swipe commit, and an accessible fallback menu.",
+      "categories": [
+        "app",
+        "arcui",
+        "list",
+        "gesture"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/swipe-actions.tsx",
+          "type": "registry:component",
+          "target": "components/app/swipe-actions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reactions",
+      "type": "registry:component",
+      "title": "Reactions",
+      "description": "Arc UI-inspired reaction bar with rolling counts, an icon kick, and a compact keyboard-friendly picker.",
+      "categories": [
+        "app",
+        "arcui",
+        "social",
+        "feedback"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/popover.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/app/reactions.tsx",
+          "type": "registry:component",
+          "target": "components/app/reactions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-swap",
+      "type": "registry:component",
+      "title": "Action Swap",
+      "description": "Arc UI-inspired action pill that morphs between idle, working, done, and failed states.",
+      "categories": [
+        "motion",
+        "arcui",
+        "button",
+        "micro-interaction"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/action-swap.tsx",
+          "type": "registry:component",
+          "target": "components/motion/action-swap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-switch-eclipse",
+      "type": "registry:component",
+      "title": "Theme Switch Eclipse",
+      "description": "Arc UI-inspired theme toggle that sweeps the next appearance across the page with the View Transitions API.",
+      "categories": [
+        "motion",
+        "arcui",
+        "theme",
+        "micro-interaction"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/YanisMX/composents/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/theme-switch-eclipse.tsx",
+          "type": "registry:component",
+          "target": "components/motion/theme-switch-eclipse.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slot-text",
+      "type": "registry:component",
+      "title": "Slot Text",
+      "description": "Arc UI-inspired text and numbers that spin into their new value like slot-machine reels.",
+      "categories": [
+        "motion",
+        "arcui",
+        "text"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/slot-text.tsx",
+          "type": "registry:component",
+          "target": "components/motion/slot-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wave-text",
+      "type": "registry:component",
+      "title": "Wave Text",
+      "description": "Arc UI-inspired letters that ripple, bounce, or scatter on hover, in view, or on demand.",
+      "categories": [
+        "motion",
+        "arcui",
+        "text"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/motion/wave-text.tsx",
+          "type": "registry:component",
+          "target": "components/motion/wave-text.tsx"
+        }
+      ]
+    }
+  ]
+}

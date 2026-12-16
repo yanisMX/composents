@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-tokens",
+  "type": "registry:theme",
+  "title": "Composents Brand Tokens",
+  "description": "Adds --brand and --brand-secondary CSS variables and animation keyframes used across Composents.",
+  "files": [],
+  "cssVars": {
+    "theme": {
+      "color-brand": "var(--brand)",
+      "color-brand-secondary": "var(--brand-secondary)"
+    },
+    "light": {
+      "brand": "oklch(0.6 0.22 262)",
+      "brand-secondary": "oklch(0.66 0.2 195)"
+    },
+    "dark": {
+      "brand": "oklch(0.68 0.2 262)",
+      "brand-secondary": "oklch(0.72 0.17 195)"
+    }
+  },
+  "css": {
+    "@keyframes shimmer-spin": {
+      "from": {
+        "transform": "rotate(0deg)"
+      },
+      "to": {
+        "transform": "rotate(360deg)"
+      }
+    },
+    "@keyframes gradient-x": {
+      "0%, 100%": {
+        "background-position": "0% 50%"
+      },
+      "50%": {
+        "background-position": "100% 50%"
+      }
+    },
+    "@keyframes marquee-horizontal": {
+      "from": {
+        "transform": "translateX(0)"
+      },
+      "to": {
+        "transform": "translateX(calc(-100% - var(--marquee-gap)))"
+      }
+    },
+    "@keyframes marquee-vertical": {
+      "from": {
+        "transform": "translateY(0)"
+      },
+      "to": {
+        "transform": "translateY(calc(-100% - var(--marquee-gap)))"
+      }
+    }
+  },
+  "categories": [
+    "theme",
+    "tokens"
+  ]
+}

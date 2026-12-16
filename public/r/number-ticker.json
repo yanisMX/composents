@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker",
+  "type": "registry:component",
+  "title": "Number Ticker",
+  "description": "Magic UI-style spring-animated counting number triggered on view with locale formatting.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/motion/number-ticker.tsx",
+      "content": "import * as React from \"react\"\nimport {\n  useInView,\n  useMotionValue,\n  useReducedMotion,\n  useSpring,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface NumberTickerProps extends React.ComponentProps<\"span\"> {\n  value: number\n  startValue?: number\n  delay?: number\n  decimalPlaces?: number\n  prefix?: string\n  suffix?: string\n  locale?: string\n}\n\nexport function NumberTicker({\n  value,\n  startValue = 0,\n  delay = 0,\n  decimalPlaces = 0,\n  prefix = \"\",\n  suffix = \"\",\n  locale = \"fr-FR\",\n  className,\n  ...props\n}: NumberTickerProps) {\n  const ref = React.useRef<HTMLSpanElement>(null)\n  const prefersReducedMotion = useReducedMotion()\n  const isInView = useInView(ref, { once: true, margin: \"-20px\" })\n  const motionValue = useMotionValue(prefersReducedMotion ? value : startValue)\n  const springValue = useSpring(motionValue, {\n    damping: 42,\n    stiffness: 120,\n  })\n\n  const format = React.useCallback(\n    (num: number) =>\n      `${prefix}${Intl.NumberFormat(locale, {\n        minimumFractionDigits: decimalPlaces,\n        maximumFractionDigits: decimalPlaces,\n      }).format(Number(num.toFixed(decimalPlaces)))}${suffix}`,\n    [decimalPlaces, locale, prefix, suffix]\n  )\n\n  React.useEffect(() => {\n    if (prefersReducedMotion) {\n      if (ref.current) ref.current.textContent = format(value)\n      return\n    }\n    if (!isInView) return\n    const timer = window.setTimeout(() => {\n      motionValue.set(value)\n    }, delay * 1000)\n    return () => window.clearTimeout(timer)\n  }, [delay, format, isInView, motionValue, prefersReducedMotion, value])\n\n  React.useEffect(() => {\n    if (prefersReducedMotion) return\n    return springValue.on(\"change\", (latest) => {\n      if (ref.current) {\n        ref.current.textContent = format(latest)\n      }\n    })\n  }, [format, prefersReducedMotion, springValue])\n\n  return (\n    <span\n      ref={ref}\n      data-slot=\"number-ticker\"\n      className={cn(\n        \"inline-block tabular-nums tracking-tight text-foreground\",\n        className\n      )}\n      {...props}\n    >\n      {format(prefersReducedMotion ? value : startValue)}\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/motion/number-ticker.tsx"
+    }
+  ],
+  "categories": [
+    "motion",
+    "magicui",
+    "analytics"
+  ]
+}

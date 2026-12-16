@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-progress",
+  "type": "registry:component",
+  "title": "Agent Progress",
+  "description": "beUI-inspired compact AI activity glyph, action verb, and live tabular timer for longer-running agent work.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ai/agent-progress.tsx",
+      "content": "\"use client\"\n\nimport { motion, useReducedMotion } from \"motion/react\"\nimport { useEffect, useState } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst EASE_IN_OUT = [0.77, 0, 0.175, 1] as const\n\nconst GRID_CELLS = [\n  { id: \"top-left\", delay: 0 },\n  { id: \"top-center\", delay: 0.14 },\n  { id: \"top-right\", delay: 0.28 },\n  { id: \"middle-left\", delay: 0.42 },\n  { id: \"middle-center\", delay: 0.56 },\n  { id: \"middle-right\", delay: 0.7 },\n  { id: \"bottom-left\", delay: 0.84 },\n  { id: \"bottom-center\", delay: 0.98 },\n  { id: \"bottom-right\", delay: 1.12 },\n] as const\n\nexport const agentProgressMessages = {\n  churning: \"Churning\",\n  inProgress: \"{label}, in progress\",\n}\n\nexport type AgentProgressMessages = typeof agentProgressMessages\n\nexport interface AgentProgressProps {\n  /** Verb describing the agent's current activity. Default: \"Churning\" */\n  label?: string\n  /** Controlled elapsed time in seconds. */\n  elapsedSeconds?: number\n  /** Starting time for the internal timer, in seconds. Default: 0 */\n  initialSeconds?: number\n  /** Whether the internal timer should advance. Ignored when `elapsedSeconds` is provided. Default: true */\n  running?: boolean\n  /** Override any built-in string. `{label}` fills `inProgress`. */\n  labels?: Partial<AgentProgressMessages>\n  /** Classes merged onto the root element. */\n  className?: string\n}\n\nfunction formatElapsed(totalSeconds: number) {\n  const safeSeconds = Math.max(0, totalSeconds)\n  const minutes = Math.floor(safeSeconds / 60)\n  const remainder = safeSeconds % 60\n  const seconds = remainder.toFixed(1)\n  return minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`\n}\n\n/**\n * A compact 3x3 activity glyph, action verb, and live tabular timer for\n * longer-running agent work.\n */\nexport function AgentProgress({\n  label: labelProp,\n  elapsedSeconds,\n  initialSeconds = 0,\n  running = true,\n  labels,\n  className,\n}: AgentProgressProps) {\n  const label =\n    labelProp ?? labels?.churning ?? agentProgressMessages.churning\n  const inProgressTemplate =\n    labels?.inProgress ?? agentProgressMessages.inProgress\n  const ariaLabel = inProgressTemplate.replace(/\\{label\\}/g, label)\n\n  const reduce = useReducedMotion() ?? false\n  const [internalSeconds, setInternalSeconds] = useState(initialSeconds)\n\n  useEffect(() => {\n    if (elapsedSeconds !== undefined || !running) return\n\n    const startedAt = performance.now() - initialSeconds * 1000\n    const timer = window.setInterval(() => {\n      setInternalSeconds((performance.now() - startedAt) / 1000)\n    }, 100)\n\n    return () => window.clearInterval(timer)\n  }, [elapsedSeconds, initialSeconds, running])\n\n  const elapsed = elapsedSeconds ?? internalSeconds\n\n  return (\n    <span\n      data-slot=\"agent-progress\"\n      role=\"status\"\n      aria-label={ariaLabel}\n      className={cn(\n        \"inline-flex items-center gap-3 font-mono text-sm text-muted-foreground\",\n        className\n      )}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"grid size-5 shrink-0 grid-cols-3 gap-[2px]\"\n      >\n        {GRID_CELLS.map(({ id, delay }) => (\n          <motion.span\n            key={id}\n            className=\"rounded-[1px] bg-current\"\n            animate={\n              reduce\n                ? { opacity: [0.35, 0.8, 0.35] }\n                : {\n                    opacity: [0.28, 1, 0.28],\n                    scale: [0.72, 1, 0.72],\n                  }\n            }\n            transition={{\n              duration: 1.55,\n              ease: EASE_IN_OUT,\n              repeat: Infinity,\n              delay,\n            }}\n          />\n        ))}\n      </span>\n      <span className=\"font-sans font-medium\">{label}</span>\n      <span\n        aria-hidden=\"true\"\n        className=\"tabular-nums text-muted-foreground/70\"\n      >\n        {formatElapsed(elapsed)}\n      </span>\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/ai/agent-progress.tsx"
+    }
+  ],
+  "categories": [
+    "ai",
+    "agents",
+    "loading",
+    "observability",
+    "beui"
+  ]
+}

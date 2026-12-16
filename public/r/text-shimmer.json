@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-shimmer",
+  "type": "registry:component",
+  "title": "Text Shimmer",
+  "description": "beUI-inspired animated gradient sweep across text for loading or subtle emphasis with reduced-motion fallback.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/motion/text-shimmer.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst TEXT_SHIMMER_KEYFRAMES =\n  \"@keyframes composents-text-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}\" +\n  \"@media (prefers-reduced-motion: reduce){.composents-text-shimmer{animation:none !important}}\"\n\nconst TEXT_SHIMMER_CLASS_NAME =\n  \"composents-text-shimmer bg-[length:200%_100%] bg-clip-text text-transparent bg-[linear-gradient(110deg,var(--muted-foreground)_30%,var(--foreground)_50%,var(--muted-foreground)_70%)]\"\n\nexport interface TextShimmerProps {\n  /** Text or inline content to illuminate with the shimmer sweep. */\n  children: React.ReactNode\n  /** Element to render the text as. Default: \"span\" */\n  as?: React.ElementType\n  /** Length of one shimmer sweep in seconds. Default: 2.5 */\n  duration?: number\n  /** Classes merged onto the text element. */\n  className?: string\n  /** Inline styles merged onto the text element. */\n  style?: React.CSSProperties\n}\n\nexport function TextShimmer({\n  children,\n  as: Comp = \"span\",\n  duration = 2.5,\n  className,\n  style,\n}: TextShimmerProps) {\n  const reduce = useReducedMotion() ?? false\n\n  return (\n    <>\n      <style>{TEXT_SHIMMER_KEYFRAMES}</style>\n      <Comp\n        data-slot=\"text-shimmer\"\n        style={{\n          ...(reduce\n            ? undefined\n            : { animation: `composents-text-shimmer ${duration}s linear infinite` }),\n          ...style,\n        }}\n        className={cn(\n          \"inline-block\",\n          reduce ? \"text-muted-foreground\" : TEXT_SHIMMER_CLASS_NAME,\n          className\n        )}\n      >\n        {children}\n      </Comp>\n    </>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/motion/text-shimmer.tsx"
+    }
+  ],
+  "categories": [
+    "motion",
+    "beui",
+    "typography"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-accordion",
+  "type": "registry:block",
+  "title": "FAQ Accordion",
+  "description": "Clean marketing FAQ accordion supporting single or multiple open panels.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/default/blocks/faq-accordion.tsx",
+      "content": "import * as React from \"react\"\nimport { ChevronDown } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface FaqItem {\n  id: string\n  question: string\n  answer: string\n}\n\nexport interface FaqAccordionProps {\n  items: FaqItem[]\n  allowMultiple?: boolean\n  defaultOpenIds?: string[]\n  className?: string\n}\n\nexport function FaqAccordion({\n  items,\n  allowMultiple = false,\n  defaultOpenIds = [],\n  className,\n}: FaqAccordionProps) {\n  const [openIds, setOpenIds] = React.useState<string[]>(defaultOpenIds)\n\n  function toggle(id: string) {\n    setOpenIds((prev) => {\n      const isOpen = prev.includes(id)\n      if (isOpen) return prev.filter((item) => item !== id)\n      return allowMultiple ? [...prev, id] : [id]\n    })\n  }\n\n  return (\n    <div\n      data-slot=\"faq-accordion\"\n      className={cn(\"w-full divide-y divide-border rounded-2xl border border-border bg-card\", className)}\n    >\n      {items.map((item) => {\n        const isOpen = openIds.includes(item.id)\n        return (\n          <div key={item.id} className=\"px-5 py-4\">\n            <button\n              type=\"button\"\n              aria-expanded={isOpen}\n              onClick={() => toggle(item.id)}\n              className=\"flex w-full items-center justify-between gap-4 text-left text-sm font-medium text-foreground transition-colors hover:text-brand cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md\"\n            >\n              <span>{item.question}</span>\n              <ChevronDown\n                className={cn(\n                  \"size-4 shrink-0 text-muted-foreground transition-transform duration-200\",\n                  isOpen && \"rotate-180 text-brand\"\n                )}\n              />\n            </button>\n            {isOpen && (\n              <p className=\"mt-3 pr-6 text-sm leading-relaxed text-muted-foreground\">\n                {item.answer}\n              </p>\n            )}\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/faq-accordion.tsx"
+    }
+  ],
+  "categories": [
+    "opensourceui",
+    "marketing",
+    "disclosure"
+  ]
+}

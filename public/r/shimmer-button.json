@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-button",
+  "type": "registry:component",
+  "title": "Shimmer Button",
+  "description": "Magic UI-style animated rotating conic-gradient shimmer border button with Motion spring feedback.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/default/motion/shimmer-button.tsx",
+      "content": "import * as React from \"react\"\nimport { motion, type HTMLMotionProps } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface ShimmerButtonProps\n  extends Omit<HTMLMotionProps<\"button\">, \"children\"> {\n  children: React.ReactNode\n  shimmerColor?: string\n  borderRadius?: string\n  surfaceClassName?: string\n}\n\nexport function ShimmerButton({\n  children,\n  className,\n  shimmerColor = \"var(--brand)\",\n  borderRadius = \"9999px\",\n  surfaceClassName,\n  ...props\n}: ShimmerButtonProps) {\n  return (\n    <motion.button\n      whileHover={{ scale: 1.02 }}\n      whileTap={{ scale: 0.97 }}\n      transition={{ type: \"spring\", stiffness: 420, damping: 28 }}\n      style={{ borderRadius }}\n      className={cn(\n        \"group relative inline-flex overflow-hidden p-[1.5px] font-medium text-sm text-foreground shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-[-1000%] animate-[shimmer-spin_3s_linear_infinite]\"\n        style={{\n          backgroundImage: `conic-gradient(from 90deg at 50% 50%, transparent 0%, transparent 65%, ${shimmerColor} 82%, var(--brand-secondary) 92%, transparent 100%)`,\n        }}\n      />\n      <span\n        style={{ borderRadius }}\n        className={cn(\n          \"relative inline-flex h-full w-full items-center justify-center gap-2 bg-background/95 px-5 py-2.5 text-foreground backdrop-blur-md transition-colors group-hover:bg-background/85\",\n          surfaceClassName\n        )}\n      >\n        {children}\n      </span>\n    </motion.button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/motion/shimmer-button.tsx"
+    }
+  ],
+  "css": {
+    "@keyframes shimmer-spin": {
+      "from": {
+        "transform": "rotate(0deg)"
+      },
+      "to": {
+        "transform": "rotate(360deg)"
+      }
+    }
+  },
+  "categories": [
+    "motion",
+    "magicui",
+    "actions"
+  ]
+}

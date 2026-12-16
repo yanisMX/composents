@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "device-mockup",
+  "type": "registry:block",
+  "title": "Device Mockups (MacBook & iPhone)",
+  "description": "OpensourceUI-inspired CSS MacBook and iPhone frames adapted to Shadcn Tailwind v4 tokens.",
+  "files": [
+    {
+      "path": "registry/default/blocks/device-mockup.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface MacbookMockupProps {\n  children?: React.ReactNode\n  url?: string\n  className?: string\n  screenClassName?: string\n}\n\nexport function MacbookMockup({\n  children,\n  url = \"composents.dev\",\n  className,\n  screenClassName,\n}: MacbookMockupProps) {\n  return (\n    <div className={cn(\"mx-auto w-full max-w-3xl select-none\", className)}>\n      <div className=\"relative rounded-t-2xl border border-zinc-700/80 bg-zinc-950 p-2.5 shadow-2xl\">\n        <div className=\"mb-2 flex items-center justify-between px-2\">\n          <div className=\"flex items-center gap-1.5\">\n            <span className=\"size-2.5 rounded-full bg-rose-500/80\" />\n            <span className=\"size-2.5 rounded-full bg-amber-400/80\" />\n            <span className=\"size-2.5 rounded-full bg-emerald-500/80\" />\n          </div>\n          <div className=\"flex h-5 min-w-44 items-center justify-center rounded-md border border-white/10 bg-white/5 px-3 text-[11px] font-mono text-zinc-400\">\n            {url}\n          </div>\n          <div className=\"w-10\" />\n        </div>\n        <div\n          className={cn(\n            \"relative overflow-hidden rounded-lg border border-white/10 bg-background text-foreground aspect-[16/10]\",\n            screenClassName\n          )}\n        >\n          {children}\n        </div>\n      </div>\n      <div className=\"relative mx-auto h-3.5 w-[104%] -ml-[2%] rounded-b-xl bg-gradient-to-b from-zinc-300 via-zinc-400 to-zinc-500 dark:from-zinc-700 dark:via-zinc-800 dark:to-zinc-900 shadow-lg\">\n        <div className=\"mx-auto h-1.5 w-20 rounded-b-md bg-zinc-500/70 dark:bg-zinc-600/80\" />\n      </div>\n    </div>\n  )\n}\n\nexport interface IphoneMockupProps {\n  children?: React.ReactNode\n  className?: string\n  screenClassName?: string\n}\n\nexport function IphoneMockup({\n  children,\n  className,\n  screenClassName,\n}: IphoneMockupProps) {\n  return (\n    <div\n      className={cn(\n        \"relative mx-auto w-[270px] rounded-[2.6rem] border-[7px] border-zinc-900 bg-zinc-950 p-2 shadow-2xl ring-1 ring-white/15\",\n        className\n      )}\n    >\n      <div className=\"pointer-events-none absolute top-3.5 left-1/2 z-20 h-5 w-24 -translate-x-1/2 rounded-full bg-black ring-1 ring-white/10\" />\n      <div\n        className={cn(\n          \"relative overflow-hidden rounded-[2rem] bg-background text-foreground aspect-[9/19.2]\",\n          screenClassName\n        )}\n      >\n        {children}\n      </div>\n      <div className=\"pointer-events-none absolute bottom-3.5 left-1/2 z-20 h-1 w-24 -translate-x-1/2 rounded-full bg-foreground/30\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/device-mockup.tsx"
+    }
+  ],
+  "categories": [
+    "opensourceui",
+    "marketing",
+    "mockup"
+  ]
+}

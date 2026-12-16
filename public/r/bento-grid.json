@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento-grid",
+  "type": "registry:block",
+  "title": "Bento Grid",
+  "description": "Responsive BentoGrid and BentoCard layout inspired by OpensourceUI and Magic UI.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/default/blocks/bento-grid.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowUpRight } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface BentoGridProps extends React.ComponentProps<\"div\"> {\n  columns?: 2 | 3\n}\n\nexport function BentoGrid({\n  children,\n  className,\n  columns = 3,\n  ...props\n}: BentoGridProps) {\n  return (\n    <div\n      data-slot=\"bento-grid\"\n      className={cn(\n        \"grid w-full auto-rows-[minmax(14rem,auto)] gap-4\",\n        columns === 3 ? \"grid-cols-1 md:grid-cols-3\" : \"grid-cols-1 md:grid-cols-2\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport interface BentoCardProps extends React.ComponentProps<\"div\"> {\n  title: string\n  description: string\n  icon?: React.ReactNode\n  header?: React.ReactNode\n  href?: string\n  cta?: string\n}\n\nexport function BentoCard({\n  title,\n  description,\n  icon,\n  header,\n  href,\n  cta = \"Explorer\",\n  className,\n  ...props\n}: BentoCardProps) {\n  return (\n    <div\n      data-slot=\"bento-card\"\n      className={cn(\n        \"group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-brand/40 hover:shadow-[0_12px_40px_-16px_var(--brand)]\",\n        className\n      )}\n      {...props}\n    >\n      {header && (\n        <div className=\"relative mb-4 flex-1 overflow-hidden rounded-xl border border-border/70 bg-muted/40\">\n          {header}\n        </div>\n      )}\n      <div className=\"relative z-10 flex flex-col gap-1.5\">\n        {icon && (\n          <div className=\"mb-1 inline-flex size-9 items-center justify-center rounded-lg border border-border bg-secondary/70 text-foreground transition-colors group-hover:border-brand/40 group-hover:text-brand\">\n            {icon}\n          </div>\n        )}\n        <h3 className=\"text-base font-semibold tracking-tight text-card-foreground\">\n          {title}\n        </h3>\n        <p className=\"text-sm leading-relaxed text-muted-foreground\">\n          {description}\n        </p>\n        {href && (\n          <a\n            href={href}\n            className=\"mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand transition-transform group-hover:translate-x-0.5\"\n          >\n            {cta}\n            <ArrowUpRight className=\"size-3.5\" />\n          </a>\n        )}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/bento-grid.tsx"
+    }
+  ],
+  "categories": [
+    "opensourceui",
+    "marketing",
+    "layout"
+  ]
+}
